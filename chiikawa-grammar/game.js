@@ -682,7 +682,100 @@
     return sc;
   }
 
+  var PHOTOS = {
+    "airplane-2": "images/airplane-2.webp",
+    "ant-1": "images/ant-1.webp",
+    "apple-1": "images/apple-1.webp",
+    "artist-1": "images/artist-1.webp",
+    "balloon-3": "images/balloon-3.webp",
+    "bear-2": "images/bear-2.webp",
+    "bench-2": "images/bench-2.webp",
+    "bird-1": "images/bird-1.webp",
+    "book-4": "images/book-4.webp",
+    "box-3": "images/box-3.webp",
+    "boy-1": "images/boy-1.webp",
+    "boy-2": "images/boy-2.webp",
+    "boy-girl": "images/boy-girl.webp",
+    "brush-3": "images/brush-3.webp",
+    "bus-1": "images/bus-1.webp",
+    "bus-2": "images/bus-2.webp",
+    "cat-2": "images/cat-2.webp",
+    "cat-3": "images/cat-3.webp",
+    "clown-2": "images/clown-2.webp",
+    "cook-1": "images/cook-1.webp",
+    "cook-2": "images/cook-2.webp",
+    "crayon-3": "images/crayon-3.webp",
+    "cup-2": "images/cup-2.webp",
+    "dancer-1": "images/dancer-1.webp",
+    "desk-1": "images/desk-1.webp",
+    "dish-9": "images/dish-9.webp",
+    "doctor-1": "images/doctor-1.webp",
+    "dog-1": "images/dog-1.webp",
+    "egg-3": "images/egg-3.webp",
+    "elephant-1": "images/elephant-1.webp",
+    "eraser-1": "images/eraser-1.webp",
+    "firefighter-1": "images/firefighter-1.webp",
+    "flower-3": "images/flower-3.webp",
+    "fox-1": "images/fox-1.webp",
+    "fox-2": "images/fox-2.webp",
+    "girl-1": "images/girl-1.webp",
+    "girl-2": "images/girl-2.webp",
+    "hamster-1": "images/hamster-1.webp",
+    "hat-1": "images/hat-1.webp",
+    "house-1": "images/house-1.webp",
+    "insect-1": "images/insect-1.webp",
+    "lamp-1": "images/lamp-1.webp",
+    "lamp-3": "images/lamp-3.webp",
+    "mouse-1": "images/mouse-1.webp",
+    "nurse-1": "images/nurse-1.webp",
+    "orange-5": "images/orange-5.webp",
+    "owl-1": "images/owl-1.webp",
+    "paintbrush-1": "images/paintbrush-1.webp",
+    "panda-2": "images/panda-2.webp",
+    "pencil-1": "images/pencil-1.webp",
+    "princess-1": "images/princess-1.webp",
+    "rabbit-2": "images/rabbit-2.webp",
+    "reporter-2": "images/reporter-2.webp",
+    "robot-1": "images/robot-1.webp",
+    "school-1": "images/school-1.webp",
+    "shoe-2": "images/shoe-2.webp",
+    "singer-1": "images/singer-1.webp",
+    "star-3": "images/star-3.webp",
+    "teacher-1": "images/teacher-1.webp",
+    "tree-1": "images/tree-1.webp",
+    "umbrella-1": "images/umbrella-1.webp",
+    "umbrella-2": "images/umbrella-2.webp",
+    "watch-2": "images/watch-2.webp",
+    "book-1": "images/book-4.webp"
+  };
+
+  function scenePhotoKey(spec) {
+    var cast = spec.cast || [];
+    var i;
+    for (i = 0; i < cast.length; i++) if (cast[i].who) return "";
+    if (cast.length === 2 && cast[0].prop === "boy" && cast[1].prop === "girl") return "boy-girl";
+    if (cast.length === 1 && cast[0].prop) return cast[0].prop + "-" + (cast[0].count || 1);
+    return "";
+  }
+
   function drawScene(spec, alt) {
+    var photoKey = scenePhotoKey(spec);
+    if (photoKey && PHOTOS[photoKey]) {
+      var wrap = el("div", {
+        class: "photo-scene" + (spec.far ? " far" : "") + (spec.badge === "近" ? " near" : "")
+      });
+      wrap.appendChild(el("img", {
+        src: PHOTOS[photoKey],
+        alt: alt || "",
+        loading: "lazy",
+        decoding: "async"
+      }));
+      if (spec.badge === "近" || spec.badge === "遠") {
+        wrap.appendChild(el("span", { class: "photo-badge", text: spec.badge }));
+        wrap.appendChild(el("span", { class: "photo-cue", "aria-hidden": "true", text: spec.badge === "近" ? "👉 close" : "👉 far" }));
+      }
+      return wrap;
+    }
     var svg = S("svg", { viewBox: "0 0 320 230", class: "scene", preserveAspectRatio: "xMidYMid meet" });
     if (alt) {
       svg.setAttribute("role", "img");

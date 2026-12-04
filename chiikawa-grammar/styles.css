@@ -363,6 +363,58 @@ body { overflow-x: hidden; }
 
 .pic-frame svg { width: 100%; height: auto; }
 
+.photo-scene {
+  position: relative;
+  background: #d7f4ff;
+  min-height: 180px;
+}
+
+.photo-scene img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-scene.far {
+  background: linear-gradient(#d7f4ff 0%, #c6edc8 100%);
+}
+
+.photo-scene.far img {
+  width: 58%;
+  height: 132px;
+  margin: 36px auto 16px;
+  border-radius: 16px;
+  box-shadow: 0 8px 18px rgba(80, 60, 40, 0.18);
+}
+
+.photo-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  min-width: 42px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fff;
+  border: 3px solid #f2a9c4;
+  color: #d4537e;
+  font-size: 18px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.photo-cue {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 16px;
+  font-weight: 800;
+  color: #5a3d4a;
+}
+
 .prompt-en {
   margin: 0;
   font-size: clamp(26px, 6vw, 34px);
@@ -443,7 +495,9 @@ body { overflow-x: hidden; }
   --e: #f0d0dc;
 }
 
-.choice.pic svg { width: 100%; height: 148px; }
+.choice.pic svg,
+.choice.pic .photo-scene img { width: 100%; height: 148px; }
+.choice.pic .photo-scene.far img { width: 70%; height: 96px; margin-top: 18px; }
 
 .choice.right {
   background: #c8f3dc;
