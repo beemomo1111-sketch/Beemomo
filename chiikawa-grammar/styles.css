@@ -299,6 +299,20 @@ body { overflow-x: hidden; }
   font-weight: 800;
 }
 
+.challenge-badge {
+  display: inline-block;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #fff4c2;
+  border: 3px solid #e6c15a;
+  color: #8a5a12;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.feedback.challenge { background: #fff8dc; border: 3px solid #e6c15a; }
+
 .bar {
   height: 12px;
   border-radius: 999px;
