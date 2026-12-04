@@ -683,14 +683,16 @@
   }
 
   var PHOTOS = {
-    "airplane-2": "images/airplane-2.webp",
+    "airplane-2": "images/ai/two-airplanes.webp",
     "ant-1": "images/ant-1.webp",
     "apple-1": "images/apple-1.webp",
     "artist-1": "images/artist-1.webp",
     "balloon-3": "images/balloon-3.webp",
-    "bear-2": "images/bear-2.webp",
+    "baker-2": "images/ai/two-bakers.webp",
+    "bear-2": "images/ai/two-bears.webp",
     "bench-2": "images/bench-2.webp",
     "bird-1": "images/bird-1.webp",
+    "book-1": "images/ai/one-book.webp",
     "book-4": "images/book-4.webp",
     "box-3": "images/box-3.webp",
     "boy-1": "images/boy-1.webp",
@@ -699,8 +701,8 @@
     "brush-3": "images/brush-3.webp",
     "bus-1": "images/bus-1.webp",
     "bus-2": "images/bus-2.webp",
-    "cat-2": "images/cat-2.webp",
-    "cat-3": "images/cat-3.webp",
+    "cat-2": "images/ai/two-cats.webp",
+    "cat-3": "images/ai/three-cats.webp",
     "clown-2": "images/clown-2.webp",
     "cook-1": "images/cook-1.webp",
     "cook-2": "images/cook-2.webp",
@@ -708,7 +710,8 @@
     "cup-2": "images/cup-2.webp",
     "dancer-1": "images/dancer-1.webp",
     "desk-1": "images/desk-1.webp",
-    "dish-9": "images/dish-9.webp",
+    "dish-9": "images/ai/nine-dishes.webp",
+    "doctor-2": "images/ai/two-doctors.webp",
     "doctor-1": "images/doctor-1.webp",
     "dog-1": "images/dog-1.webp",
     "egg-3": "images/egg-3.webp",
@@ -725,13 +728,15 @@
     "house-1": "images/house-1.webp",
     "insect-1": "images/insect-1.webp",
     "lamp-1": "images/lamp-1.webp",
-    "lamp-3": "images/lamp-3.webp",
+    "lamp-3": "images/ai/three-lamps.webp",
     "mouse-1": "images/mouse-1.webp",
     "nurse-1": "images/nurse-1.webp",
     "orange-5": "images/orange-5.webp",
     "owl-1": "images/owl-1.webp",
     "paintbrush-1": "images/paintbrush-1.webp",
-    "panda-2": "images/panda-2.webp",
+    "panda-2": "images/ai/two-pandas.webp",
+    "prince-1": "images/ai/prince.webp",
+    "queen-1": "images/ai/queen.webp",
     "pencil-1": "images/pencil-1.webp",
     "princess-1": "images/princess-1.webp",
     "rabbit-2": "images/rabbit-2.webp",
@@ -740,13 +745,13 @@
     "school-1": "images/school-1.webp",
     "shoe-2": "images/shoe-2.webp",
     "singer-1": "images/singer-1.webp",
+    "singer-2": "images/ai/two-singers.webp",
     "star-3": "images/star-3.webp",
     "teacher-1": "images/teacher-1.webp",
     "tree-1": "images/tree-1.webp",
     "umbrella-1": "images/umbrella-1.webp",
-    "umbrella-2": "images/umbrella-2.webp",
-    "watch-2": "images/watch-2.webp",
-    "book-1": "images/book-4.webp"
+    "umbrella-2": "images/ai/two-umbrellas.webp",
+    "watch-2": "images/ai/two-watches.webp"
   };
 
   function scenePhotoKey(spec) {
@@ -810,7 +815,65 @@
     return svg;
   }
 
+  var FACE_STORE = "chiikawa-grammar-faces";
+  var FACE_PICKS = [
+    { id: "chiikawa", zh: "吉伊卡哇" },
+    { id: "hachiware", zh: "小八" },
+    { id: "usagi", zh: "烏薩奇" }
+  ];
+
+  function readFaces() {
+    try {
+      var raw = localStorage.getItem(FACE_STORE);
+      var obj = raw ? JSON.parse(raw) : {};
+      return obj && typeof obj === "object" ? obj : {};
+    } catch (err) { return {}; }
+  }
+
+  function writeFaces(obj) {
+    try {
+      localStorage.setItem(FACE_STORE, JSON.stringify(obj));
+      return true;
+    } catch (err) { return false; }
+  }
+
+  function faceUrl(who) {
+    var faces = readFaces();
+    var url = faces[who];
+    return typeof url === "string" && url.indexOf("data:image/") === 0 ? url : "";
+  }
+
+  function fileToFace(file, done) {
+    if (!file) { done(""); return; }
+    var reader = new FileReader();
+    reader.onerror = function () { done(""); };
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var max = 300;
+        var w = img.naturalWidth || img.width || 1;
+        var h = img.naturalHeight || img.height || 1;
+        var scale = Math.min(1, max / Math.max(w, h));
+        var canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(w * scale));
+        canvas.height = Math.max(1, Math.round(h * scale));
+        var ctx = canvas.getContext("2d");
+        if (!ctx) { done(""); return; }
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        try { done(canvas.toDataURL("image/jpeg", 0.82)); }
+        catch (err) { done(""); }
+      };
+      img.onerror = function () { done(""); };
+      img.src = String(reader.result || "");
+    };
+    reader.readAsDataURL(file);
+  }
+
   function portrait(who, mood) {
+    var custom = faceUrl(who);
+    if (custom) {
+      return el("img", { class: "portrait-photo", src: custom, alt: "" });
+    }
     var svg = S("svg", { viewBox: "-70 -148 140 162", "aria-hidden": "true", preserveAspectRatio: "xMidYMid meet" });
     svg.appendChild(character(who, mood || "happy", ""));
     return svg;
@@ -1250,7 +1313,7 @@ var AUDIO = {
     return errors;
   }
 
-  var state = { screen: "home", mode: "one", unitIndex: 0, qIndex: 0, picked: "", results: [], scores: {}, seed: 3 };
+  var state = { screen: "home", mode: "one", unitIndex: 0, qIndex: 0, picked: "", results: [], scores: {}, seed: 3, facesOpen: false, faceNote: "" };
   var speakToken = 0;
   var currentAudio = null;
 
@@ -1425,6 +1488,50 @@ var AUDIO = {
     render();
   }
 
+  function facePanel() {
+    var gear = btn(state.facesOpen ? "⚙ 收起" : "⚙ 換角色圖", function () {
+      state.facesOpen = !state.facesOpen;
+      state.faceNote = "";
+      render();
+    }, "ghost", "faces");
+    if (!state.facesOpen) return el("div", { class: "face-tools" }, gear);
+    var card = el("div", { class: "card face-card" });
+    card.appendChild(el("p", { class: "caption", text: "從手機或 iPad 選一張圖。圖片只存在這台裝置，不會上傳。" }));
+    FACE_PICKS.forEach(function (f) {
+      var row = el("label", { class: "face-pick" });
+      row.appendChild(portrait(f.id, "happy"));
+      row.appendChild(el("span", { class: "face-name", text: f.zh }));
+      var input = el("input", { type: "file", accept: "image/*", "aria-label": "選擇" + f.zh + "的圖" });
+      input.addEventListener("change", function () {
+        var file = input.files && input.files[0];
+        fileToFace(file, function (data) {
+          if (!data) {
+            state.faceNote = "這張圖讀不到，請換一張。";
+            state.facesOpen = true;
+            render();
+            return;
+          }
+          var faces = readFaces();
+          faces[f.id] = data;
+          if (!writeFaces(faces)) state.faceNote = "這張圖太大，換一張小一點的。";
+          else state.faceNote = f.zh + "換好了。";
+          state.facesOpen = true;
+          render();
+        });
+      });
+      row.appendChild(input);
+      card.appendChild(row);
+    });
+    card.appendChild(btn("恢復原本圖", function () {
+      try { localStorage.removeItem(FACE_STORE); } catch (err) {}
+      state.faceNote = "已恢復原本的圖。";
+      state.facesOpen = true;
+      render();
+    }, "ghost", "reset-faces"));
+    if (state.faceNote) card.appendChild(el("p", { class: "face-note", text: state.faceNote }));
+    return el("div", { class: "face-tools" }, gear, card);
+  }
+
   function renderHome(app) {
     var friends = el("div", { class: "friend-row" });
     FRIENDS.forEach(function (f) {
@@ -1461,6 +1568,7 @@ var AUDIO = {
       ),
       el("p", { class: "caption", text: "點朋友，聽名字。 Tap a friend." }),
       friends,
+      facePanel(),
       btn("全部挑戰 Play all · " + totalQuestions() + " 題", startAll, "sun play-all", "all"),
       list,
       el("p", { class: "links" },

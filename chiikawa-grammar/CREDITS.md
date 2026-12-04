@@ -2,27 +2,25 @@
 
 Object pictures are freely licensed photographs in `images/`, resized to about 400 pixels and saved as WebP. They load with `loading="lazy"`.
 
-Official Chiikawa, Hachiware, and Usagi artwork is not in this repo. Those three friends stay the original drawings, because this site is public.
+Official Chiikawa, Hachiware, and Usagi artwork is not in this repo. Those three friends stay the original drawings, because this site is public. The home screen button 「換角色圖」 can replace each drawing with a picture chosen on the phone or iPad. That picture is resized in the browser and kept only in that device's localStorage. It is not uploaded and it is not saved in this repo. 「恢復原本圖」 clears it.
 
-A few questions still use the original drawing because a fitting freely licensed photo was not found:
+These scenes use AI-generated pictures in `images/ai/` (about 400 pixels). They are not photographs and not official character art:
 
-- A queen (Unit 3 and Unit 5): available files were not a queen.
-- Two doctors (Unit 4 and Unit 6): no clear photo of two physicians.
-- Two singers (Unit 4): no photo of two singers.
-- A prince (Unit 6): no clear photo of a prince.
-- Two bakers (Unit 6): the downloaded file did not show bakers.
-
-Some photos show the right thing, but not the exact number in the sentence:
-
-- Nine dishes: one plate.
-- Two umbrellas: one umbrella.
-- Two watches: one wristwatch.
-- Two airplanes: one airliner.
-- Two pandas: one giant panda.
-- Two bears: one brown bear.
-- Three lamps: one street lamp is clearly visible.
-- One book: a large stack of books.
-- Two cats and three cats: several kittens together.
+- `images/ai/queen.webp` — a queen (Unit 3, and Unit 5)
+- `images/ai/two-doctors.webp` — two doctors (Unit 4 “You're doctors.”, and Unit 6 “Are you singers?” where the picture is doctors, not singers)
+- `images/ai/two-singers.webp` — two singers (Unit 4 “They are singers.”)
+- `images/ai/prince.webp` — a prince (Unit 6)
+- `images/ai/two-bakers.webp` — two bakers (Unit 6)
+- `images/ai/nine-dishes.webp` — nine dishes (Unit 2)
+- `images/ai/two-umbrellas.webp` — two umbrellas (Unit 2)
+- `images/ai/two-watches.webp` — two watches (Unit 2)
+- `images/ai/two-airplanes.webp` — two airplanes, shown far (Unit 7)
+- `images/ai/two-pandas.webp` — two pandas (Unit 4, and Unit 5)
+- `images/ai/two-bears.webp` — two bears (Unit 4, and Unit 6)
+- `images/ai/three-lamps.webp` — three lamps, shown far (Unit 7)
+- `images/ai/one-book.webp` — one book (Unit 5)
+- `images/ai/two-cats.webp` — two cats (Unit 5)
+- `images/ai/three-cats.webp` — three cats (Unit 2, Unit 4, and Unit 5)
 
 | File | Wikimedia file | License | Author | Page |
 | --- | --- | --- | --- | --- |

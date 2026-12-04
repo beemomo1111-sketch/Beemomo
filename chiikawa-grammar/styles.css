@@ -158,7 +158,8 @@ body { overflow-x: hidden; }
   box-shadow: 0 4px 0 #f3c3d6;
 }
 
-.friend svg { width: 72px; height: 78px; }
+.friend svg,
+.friend .portrait-photo { width: 72px; height: 78px; object-fit: contain; }
 
 .friend .en { font-size: 14px; font-weight: 800; }
 .friend .zh { font-size: 13px; font-weight: 700; color: var(--muted); }
@@ -273,7 +274,8 @@ body { overflow-x: hidden; }
   box-shadow: 0 4px 0 #f3c3d6;
 }
 
-.hear svg { width: 42px; height: 46px; }
+.hear svg,
+.hear .portrait-photo { width: 42px; height: 46px; object-fit: contain; }
 
 .hear small {
   display: block;
@@ -537,7 +539,8 @@ body { overflow-x: hidden; }
 .feedback.bad { background: #fff1f4; }
 
 .face { width: 76px; flex: 0 0 auto; }
-.face svg { width: 76px; height: 84px; }
+.face svg,
+.face .portrait-photo { width: 76px; height: 84px; object-fit: contain; }
 
 .cheer { margin: 0; font-size: 26px; font-weight: 800; line-height: 1.25; }
 .spoken { margin: 6px 0 0; font-size: 22px; font-weight: 800; line-height: 1.35; }
@@ -545,7 +548,40 @@ body { overflow-x: hidden; }
 .hint-line { margin: 8px 0 0; font-size: 17px; font-weight: 800; line-height: 1.45; color: #8a4b5c; }
 
 .score-face { display: flex; justify-content: center; }
-.score-face svg { width: 120px; height: 132px; }
+.score-face svg,
+.score-face .portrait-photo { width: 120px; height: 132px; object-fit: contain; }
+
+.face-tools { margin: 8px 0 14px; }
+
+.face-card { margin-top: 10px; }
+
+.face-pick {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-radius: 18px;
+  border: 3px solid #ffd0e3;
+  background: #fff;
+  font-size: 20px;
+  font-weight: 800;
+  overflow: hidden;
+}
+
+.face-pick input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.face-note { margin: 8px 0 0; font-weight: 800; color: #8a5a12; }
 
 .big-stars {
   margin: 4px 0;
