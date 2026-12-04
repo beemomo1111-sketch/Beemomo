@@ -23,3 +23,11 @@ https://beemomo1111-sketch.github.io/Beemomo/pronoun-adventure/
 - 遊戲資料夾：[pronoun-adventure-2/](pronoun-adventure-2/)
 - 用瀏覽器打開 [pronoun-adventure-2/index.html](pronoun-adventure-2/index.html) 就能玩。
 - 線上玩：https://beemomo1111-sketch.github.io/Beemomo/pronoun-adventure-2/
+
+## 吉伊卡哇英文文法大冒險
+
+Units 1–8：a/an、複數名詞、be 動詞、問句。看圖、點答案、聽句子。手機和 iPad 直向都可以玩。
+
+- 遊戲資料夾：[chiikawa-grammar/](chiikawa-grammar/)
+- 用瀏覽器打開 [chiikawa-grammar/index.html](chiikawa-grammar/index.html) 就能玩。
+- 線上玩：https://beemomo1111-sketch.github.io/Beemomo/chiikawa-grammar/
