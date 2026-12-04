@@ -21,9 +21,11 @@ These scenes use AI-generated pictures in `images/ai/` (about 400 pixels). They 
 - `images/ai/one-book.webp` — one book (Unit 5)
 - `images/ai/two-cats.webp` — two cats (Unit 5)
 - `images/ai/three-cats.webp` — three cats (Unit 2, Unit 4, and Unit 5)
+- `images/ai/princess.webp` — a princess (Unit 6 “Is she a princess?”)
+- `images/ai/two-reporters.webp` — two reporters (Unit 6 “Are they reporters?”)
 
 
-Some older pictures were dark, confusing, or showed the wrong number of things. Those scenes now use the brighter photos listed in the table. Two pictures are still waiting for a better image: `images/princess-1.webp` (a gloomy old portrait) and `images/reporter-2.webp` (one person, while the sentence is about reporters). A suitable freely licensed photo was not found for those two.
+Some older pictures were dark, confusing, or showed the wrong number of things. Those scenes now use the brighter photos listed in the table, or the AI pictures above.
 
 | File | Wikimedia file | License | Author | Page |
 | --- | --- | --- | --- | --- |
