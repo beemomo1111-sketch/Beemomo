@@ -23,6 +23,8 @@ These scenes use AI-generated pictures in `images/ai/` (about 400 pixels). They 
 - `images/ai/three-cats.webp` — three cats (Unit 2, Unit 4, and Unit 5)
 - `images/ai/princess.webp` — a princess (Unit 6 “Is she a princess?”)
 - `images/ai/two-reporters.webp` — two reporters (Unit 6 “Are they reporters?”)
+- `images/ai/robot.webp` — one toy robot (Unit 1 “It is a robot.”, and Unit 7 “This is a robot.”, shown near)
+- `images/ai/lamp.webp` — one lamp, switched on (Unit 3, Unit 5, Unit 6 “Is it a lamp?”, and Unit 8). The three-lamp scene stays `images/ai/three-lamps.webp`.
 
 
 Some older pictures were dark, confusing, or showed the wrong number of things. Those scenes now use the brighter photos listed in the table, or the AI pictures above.
@@ -40,7 +42,7 @@ Some older pictures were dark, confusing, or showed the wrong number of things. 
 | images/book-4.webp | File:Stack of books.jpg | CC BY-SA 3.0 | Nipunbayas | https://commons.wikimedia.org/wiki/File:Stack_of_books.jpg |
 | images/box-3.webp | File:Three mystery boxes.jpg | CC0 | Calpower | https://commons.wikimedia.org/wiki/File:Three_mystery_boxes.jpg |
 | images/boy-1.webp | File:Boy climbing up the slide in the backyard.jpg | CC BY 2.0 | Shixart1985 | https://commons.wikimedia.org/wiki/File%3ABoy_climbing_up_the_slide_in_the_backyard.jpg |
-| images/boy-2.webp | File:Boys playing video games on a couch while eating popcorn in a cozy living room setting.jpg | CC BY 2.0 | Shixart1985 | https://commons.wikimedia.org/wiki/File:Boys_playing_video_games_on_a_couch_while_eating_popcorn_in_a_cozy_living_room_setting.jpg |
+| images/boy-2.webp | File:Two boys jumping off a sand dune, Alexander River National Park, Israel - 20030308.jpg | CC BY 3.0 | Sigal Ben-Amram | https://commons.wikimedia.org/wiki/File:Two_boys_jumping_off_a_sand_dune,_Alexander_River_National_Park,_Israel_-_20030308.jpg |
 | images/boy-girl.webp | File:Boy and girl in plaid shirts making shapes out of the dough.jpg | CC BY 2.0 | Shixart1985 | https://commons.wikimedia.org/wiki/File%3ABoy_and_girl_in_plaid_shirts_making_shapes_out_of_the_dough.jpg |
 | images/brush-3.webp | File:A pair of Purdy's Project 365(4) Day 26 (6963807991).jpg | CC BY 2.0 | Keith Williamson | https://commons.wikimedia.org/wiki/File%3AA_pair_of_Purdy%27s_Project_365%284%29_Day_26_%286963807991%29.jpg |
 | images/bus-1.webp | File:Une femme Conductrice de Bus a la SOTRA (2).jpg | CC BY-SA 4.0 | Singoloua225 | https://commons.wikimedia.org/wiki/File:Une_femme_Conductrice_de_Bus_a_la_SOTRA_(2).jpg |
