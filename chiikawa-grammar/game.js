@@ -2315,6 +2315,8 @@ var AUDIO = {
       ),
       cards,
       el("p", { class: "links" },
+        el("a", { href: "../vocab-u1-16/index.html" }, "單字 Unit 1–16"),
+        " · ",
         el("a", { href: "../chiikawa-grammar-u9-16/index.html" }, "Unit 9–16 文法"),
         " · ",
         el("a", { href: "../pronoun-adventure/index.html" }, "代名詞第一回")
@@ -2370,6 +2372,8 @@ var AUDIO = {
         el("a", { href: "index.html" }, "選玩法"),
         " · ",
         el("a", { href: MODE === "write" ? "choice.html" : "write.html" }, MODE === "write" ? "選擇題版" : "手寫輸入版"),
+        " · ",
+        el("a", { href: "../vocab-u1-16/index.html" }, "單字 Unit 1–16"),
         " · ",
         el("a", { href: "../chiikawa-grammar-u9-16/index.html" }, "Unit 9–16 文法")
       )

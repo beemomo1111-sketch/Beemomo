@@ -2,6 +2,16 @@
 
 給小朋友的英文練習小站。
 
+## 英文單字 Unit 1–16
+
+看圖、聽發音、翻面自測，也可以列印單字表。選擇題有看圖選字、看字選圖、聽音選字。手寫版忽略大小寫和句尾標點，多個字中間的空白會收成一個空格，T-shirt 也可以寫 tshirt 或 t shirt。答錯會進錯題整理，可以只再練錯的字。錯題存在這台裝置。
+
+- 遊戲資料夾：[vocab-u1-16/](vocab-u1-16/)
+- 線上首頁：https://beemomo1111-sketch.github.io/Beemomo/vocab-u1-16/
+- 單字表：https://beemomo1111-sketch.github.io/Beemomo/vocab-u1-16/list.html
+- 選擇題：https://beemomo1111-sketch.github.io/Beemomo/vocab-u1-16/choice.html
+- 手寫拼字：https://beemomo1111-sketch.github.io/Beemomo/vocab-u1-16/write.html
+
 ## 英文代名詞大冒險：I my mine
 
 看圖片、選答案、聽句子，練習主詞、所有格和所有格代名詞。點表格裡的單字會播放自然的英文發音，也可以玩 16 題看圖選擇，或把代名詞表格填完再對答案。答錯時會有專屬說明，成績頁可以只再練錯題。
