@@ -1679,7 +1679,7 @@ var AUDIO = {
   var RETRY_CHEER = "改對了！";
   var RETRY_CHALLENGE = "挑戰題改對了！你好用心。";
 
-  var state = { screen: "home", mode: "one", unitIndex: 0, qIndex: 0, picked: "", results: [], scores: {}, seed: 3, facesOpen: false, faceNote: "", attempts: 0, draft: "", showHint: false };
+  var state = { screen: "home", mode: "one", unitIndex: 0, qIndex: 0, picked: "", results: [], scores: {}, seed: 3, facesOpen: false, faceNote: "", attempts: 0, draft: "", showHint: false, practice: false, practiceIndices: null, pendingWrong: "", mistakeItems: null, fromBook: false, again: false, confirmClear: false };
   var speakToken = 0;
   var currentAudio = null;
 
@@ -1787,9 +1787,340 @@ var AUDIO = {
     state.attempts = 0;
     state.draft = "";
     state.showHint = false;
+    state.pendingWrong = "";
   }
 
-  function goHome() { stopSpeak(); state.screen = "home"; state.picked = ""; resetWrite(); render(); }
+  var BOOK_KEY = "chiikawa-grammar-mistakes";
+  var FUN_WORD = { a: 1, an: 1, the: 1, is: 1, are: 1, am: 1, not: 1, this: 1, that: 1, these: 1, those: 1, he: 1, she: 1, it: 1, we: 1, you: 1, they: 1, i: 1, who: 1, what: 1, yes: 1, no: 1, do: 1, does: 1, can: 1, my: 1, your: 1, his: 1, her: 1, its: 1, our: 1, their: 1 };
+
+  function quizQuestions() {
+    var u = UNITS[state.unitIndex];
+    if (state.practice && state.practiceIndices) {
+      return state.practiceIndices.map(function (i) { return u.questions[i]; });
+    }
+    return u.questions;
+  }
+
+  function clearPractice() {
+    state.practice = false;
+    state.practiceIndices = null;
+    state.pendingWrong = "";
+  }
+
+  function edits(a, b) {
+    if (a === b) return 0;
+    if (!a || !b) return 9;
+    if (Math.abs(a.length - b.length) > 2) return 9;
+    var prev = [];
+    var i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      var cur = [i];
+      for (j = 1; j <= b.length; j++) {
+        var cost = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+        cur[j] = Math.min(cur[j - 1] + 1, prev[j] + 1, prev[j - 1] + cost);
+      }
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+
+  function isSpelling(wrong, q) {
+    if (!wrong || !q) return false;
+    var got = normTokens(wrong);
+    var options = [q.answer, q.sentence];
+    var best = q.sentence;
+    var bestDiff = 99;
+    var n;
+    for (n = 0; n < options.length; n++) {
+      var diff = Math.abs(normTokens(options[n]).length - got.length);
+      if (diff < bestDiff) { bestDiff = diff; best = options[n]; }
+    }
+    var want = normTokens(best);
+    if (!got.length || got.length !== want.length) return false;
+    var spell = 0;
+    var other = 0;
+    for (n = 0; n < got.length; n++) {
+      if (got[n] === want[n]) continue;
+      if (FUN_WORD[got[n]] || FUN_WORD[want[n]]) { other += 1; continue; }
+      var dist = edits(got[n], want[n]);
+      if (dist >= 1 && dist <= 2) spell += 1;
+      else other += 1;
+    }
+    return spell > 0 && other === 0;
+  }
+
+  function showWrong(q, wrong) {
+    if (!wrong) return "（空白）";
+    var choices = (q && q.choices) || [];
+    var i;
+    for (i = 0; i < choices.length; i++) {
+      var c = choices[i];
+      if (c && typeof c === "object" && c.id === wrong) return c.alt || wrong;
+    }
+    return wrong;
+  }
+
+  function readBook() {
+    try {
+      var raw = localStorage.getItem(BOOK_KEY);
+      var obj = raw ? JSON.parse(raw) : null;
+      if (!obj || typeof obj !== "object" || !obj.units) return { units: {} };
+      return obj;
+    } catch (err) { return { units: {} }; }
+  }
+
+  function writeBook(book) {
+    try { localStorage.setItem(BOOK_KEY, JSON.stringify(book)); } catch (err) {}
+  }
+
+  function bookCount() {
+    var book = readBook();
+    var n = 0;
+    Object.keys(book.units).forEach(function (id) {
+      n += (book.units[id].items || []).length;
+    });
+    return n;
+  }
+
+  function saveUnitMistakes(unit, items) {
+    var book = readBook();
+    var id = String(unit.id);
+    if (!items || !items.length) delete book.units[id];
+    else book.units[id] = { title: unit.title, items: items, at: Date.now() };
+    writeBook(book);
+  }
+
+  function collectMistakes(results, indexMap) {
+    var unit = UNITS[state.unitIndex];
+    var items = [];
+    (results || []).forEach(function (rec, i) {
+      if (!rec || rec.ok) return;
+      var qIndex = indexMap ? indexMap[i] : i;
+      var q = unit.questions[qIndex];
+      if (!q) return;
+      items.push({
+        qIndex: qIndex,
+        wrong: rec.wrong || "",
+        fixed: !!rec.retry,
+        spelling: isSpelling(rec.wrong || "", q)
+      });
+    });
+    return items;
+  }
+
+  function endRound() {
+    var unit = UNITS[state.unitIndex];
+    if (state.practice) {
+      var still = collectMistakes(state.results, state.practiceIndices);
+      saveUnitMistakes(unit, still);
+      state.practice = false;
+      state.practiceIndices = null;
+      state.mistakeItems = still;
+      state.again = true;
+      state.screen = still.length ? "mistakes" : "cleared";
+      render();
+      return;
+    }
+    var items = collectMistakes(state.results, null);
+    saveUnitMistakes(unit, items);
+    state.mistakeItems = items;
+    state.fromBook = false;
+    state.again = false;
+    state.scores[unit.id] = { correct: correctCount(state.results), total: unit.questions.length };
+    state.screen = items.length ? "mistakes" : "score";
+    render();
+  }
+
+  function startPractice(items) {
+    var indices = (items || []).map(function (it) { return it.qIndex; }).filter(function (i) {
+      return UNITS[state.unitIndex].questions[i];
+    });
+    if (!indices.length) return;
+    state.practice = true;
+    state.practiceIndices = shuffle(indices, state.seed + 17);
+    state.qIndex = 0;
+    state.results = [];
+    state.picked = "";
+    resetWrite();
+    state.seed += 1;
+    state.screen = "quiz";
+    render();
+  }
+
+  function stopPractice() {
+    var unit = UNITS[state.unitIndex];
+    var prev = {};
+    (state.mistakeItems || []).forEach(function (it) { prev[it.qIndex] = it; });
+    var items = [];
+    state.results.forEach(function (rec, i) {
+      if (!rec || rec.ok) return;
+      var qIndex = state.practiceIndices[i];
+      var q = unit.questions[qIndex];
+      items.push({ qIndex: qIndex, wrong: rec.wrong || (prev[qIndex] && prev[qIndex].wrong) || "", fixed: !!rec.retry, spelling: q ? isSpelling(rec.wrong || "", q) : false });
+    });
+    var j;
+    for (j = state.results.length; j < (state.practiceIndices || []).length; j++) {
+      var idx = state.practiceIndices[j];
+      if (prev[idx]) items.push(prev[idx]);
+    }
+    saveUnitMistakes(unit, items);
+    state.practice = false;
+    state.practiceIndices = null;
+    state.mistakeItems = items;
+    state.again = true;
+    state.screen = items.length ? "mistakes" : "cleared";
+    render();
+  }
+
+  function openBook() {
+    state.confirmClear = false;
+    state.screen = "book";
+    render();
+  }
+
+  function openSaved(id) {
+    var book = readBook();
+    var rec = book.units[String(id)];
+    if (!rec) return;
+    var i;
+    for (i = 0; i < UNITS.length; i++) if (String(UNITS[i].id) === String(id)) break;
+    if (i >= UNITS.length) return;
+    state.unitIndex = i;
+    state.mistakeItems = rec.items || [];
+    state.fromBook = true;
+    state.again = false;
+    state.practice = false;
+    state.screen = "mistakes";
+    render();
+  }
+
+  function clearBook() {
+    try { localStorage.removeItem(BOOK_KEY); } catch (err) {}
+    state.confirmClear = false;
+    state.mistakeItems = [];
+    render();
+  }
+
+  function mistakePicture(q) {
+    if (!q || q.type === "picture" || !q.scene) return null;
+    return el("div", { class: "pic-frame mistake-photo" }, drawScene(q.scene, q.alt || ""));
+  }
+
+  function mistakeCard(q, item) {
+    var card = el("div", { class: "mistake-card" + (item.spelling ? " spell" : "") });
+    var pic = mistakePicture(q);
+    if (pic) card.appendChild(pic);
+    card.appendChild(el("p", { class: "prompt-zh", text: q.promptZh }));
+    card.appendChild(el("p", { class: "prompt-en", lang: "en", text: q.promptEn }));
+    if (item.fixed) card.appendChild(el("p", { class: "mistake-tag", text: "後來改對了，我們再練一次" }));
+    if (item.spelling) card.appendChild(el("p", { class: "mistake-tag spell-tag", text: "錯字" }));
+    var you = el("div");
+    you.appendChild(el("p", { class: "meaning", text: MODE === "write" ? "你寫的：" : "你選的：" }));
+    if (MODE === "write" && item.wrong) you.appendChild(markedLine(diffMarks(item.wrong, gradeTarget(item.wrong, q)).childMarks, "diff-line"));
+    else you.appendChild(el("p", { class: "spoken", lang: "en", text: showWrong(q, item.wrong) }));
+    card.appendChild(you);
+    card.appendChild(el("p", { class: "meaning", text: "正解：" }));
+    card.appendChild(el("p", { class: "spoken", lang: "en", text: q.sentence }));
+    var listen = el("button", { type: "button", class: "btn tiny", text: "聽正解" });
+    listen.addEventListener("click", function () { speak(q.sentence); });
+    card.appendChild(listen);
+    return card;
+  }
+
+  function renderMistakeGroups(parent, items) {
+    var unit = UNITS[state.unitIndex];
+    var groups = [
+      { title: "錯字", note: "這個字和正解很像。", spell: true },
+      { title: "句子再看一次", note: "整句再對一次。", spell: false }
+    ];
+    groups.forEach(function (g) {
+      var list = items.filter(function (it) { return !!it.spelling === g.spell; });
+      if (!list.length) return;
+      parent.appendChild(el("p", { class: "mistake-kicker", text: g.title }));
+      parent.appendChild(el("p", { class: "caption", text: g.note }));
+      list.forEach(function (item) {
+        var q = unit.questions[item.qIndex];
+        if (q) parent.appendChild(mistakeCard(q, item));
+      });
+    });
+  }
+
+  function renderMistakes(app) {
+    var u = UNITS[state.unitIndex];
+    var items = state.mistakeItems || [];
+    var card = el("div", { class: "card" });
+    card.appendChild(el("div", { class: "score-face" }, portrait("chiikawa", "shy")));
+    card.appendChild(el("p", { class: "kicker", text: "錯題整理" }));
+    card.appendChild(el("h2", { class: "lead", text: state.again ? "還有這幾題" : "沒關係，我們一起看。" }));
+    card.appendChild(el("p", { class: "sublead", text: "Unit " + u.id + " " + u.title + " · " + items.length + " 題" }));
+    renderMistakeGroups(card, items);
+    var actions = el("div", { class: "actions" });
+    if (items.length) actions.appendChild(btn("錯題練習", function () { startPractice(items); }, "primary", "practice"));
+    actions.appendChild(btn("先停下來", function () {
+      state.screen = state.fromBook ? "book" : "score";
+      render();
+    }, "ghost", "stop"));
+    if (state.mode === "all" && !state.fromBook) {
+      var last = state.unitIndex + 1 >= UNITS.length;
+      actions.appendChild(btn(last ? "看總成績" : "下一單元 Next", goNextUnit, "sun", "continue"));
+    }
+    actions.appendChild(btn("回首頁 Home", goHome, "ghost", "home"));
+    card.appendChild(actions);
+    app.appendChild(card);
+  }
+
+  function renderCleared(app) {
+    var u = UNITS[state.unitIndex];
+    var actions = el("div", { class: "actions" });
+    actions.appendChild(btn("回首頁 Home", goHome, "primary", "home"));
+    if (state.mode === "all" && !state.fromBook) {
+      var last = state.unitIndex + 1 >= UNITS.length;
+      actions.appendChild(btn(last ? "看總成績" : "下一單元 Next", goNextUnit, "sun", "continue"));
+    }
+    app.appendChild(el("div", { class: "card" },
+      el("div", { class: "score-face" }, portrait("usagi", "excited")),
+      starsBig(3),
+      el("p", { class: "score-title", text: "錯題都練對了！" }),
+      el("p", { class: "sublead", text: "Yaha! Unit " + u.id + " 的錯題練習完成了。" }),
+      actions
+    ));
+  }
+
+  function renderBook(app) {
+    var book = readBook();
+    var ids = Object.keys(book.units);
+    var card = el("div", { class: "card" });
+    card.appendChild(el("p", { class: "kicker", text: "我的錯題本" }));
+    card.appendChild(el("h2", { class: "lead", text: ids.length ? "這些題還想再練。" : "目前沒有錯題。" }));
+    card.appendChild(el("p", { class: "caption", text: "錯題只存在這台裝置，不會上傳。" }));
+    if (!ids.length) card.appendChild(el("p", { class: "sublead", text: "玩完一個單元，答錯的題會出現在這裡。Yaha!" }));
+    var list = el("div", { class: "unit-list" });
+    ids.forEach(function (id) {
+      var rec = book.units[id];
+      var b = el("button", { type: "button", class: "unit-card", "data-book-unit": id });
+      b.appendChild(el("span", { class: "unit-no", text: id === "F" ? "總" : id }));
+      var copy = el("span", { class: "unit-copy" });
+      copy.appendChild(el("span", { class: "unit-title", text: rec.title || ("Unit " + id) }));
+      copy.appendChild(el("span", { class: "unit-sub", text: (rec.items || []).length + " 題錯題" }));
+      b.appendChild(copy);
+      b.addEventListener("click", function () { openSaved(id); });
+      list.appendChild(b);
+    });
+    card.appendChild(list);
+    var actions = el("div", { class: "actions" });
+    if (ids.length && !state.confirmClear) actions.appendChild(btn("清除錯題本", function () { state.confirmClear = true; render(); }, "ghost", "clear-book"));
+    if (state.confirmClear) {
+      card.appendChild(el("p", { class: "hint-line", text: "確定清除這台裝置上的錯題嗎？" }));
+      actions.appendChild(btn("確定清除", clearBook, "primary", "confirm-clear"));
+      actions.appendChild(btn("再想想", function () { state.confirmClear = false; render(); }, "ghost", "cancel-clear"));
+    }
+    actions.appendChild(btn("回首頁 Home", goHome, "ghost", "home"));
+    card.appendChild(actions);
+    app.appendChild(card);
+  }
+
+  function goHome() { stopSpeak(); state.screen = "home"; state.picked = ""; clearPractice(); state.fromBook = false; resetWrite(); render(); }
 
   function startUnit(i) {
     stopSpeak();
@@ -1799,6 +2130,8 @@ var AUDIO = {
     state.qIndex = 0;
     state.results = [];
     state.picked = "";
+    clearPractice();
+    state.fromBook = false;
     resetWrite();
     state.screen = "rule";
     render();
@@ -1812,6 +2145,8 @@ var AUDIO = {
     state.qIndex = 0;
     state.results = [];
     state.picked = "";
+    clearPractice();
+    state.fromBook = false;
     resetWrite();
     state.screen = "rule";
     render();
@@ -1821,6 +2156,7 @@ var AUDIO = {
     state.qIndex = 0;
     state.results = [];
     state.picked = "";
+    clearPractice();
     resetWrite();
     state.screen = "quiz";
     render();
@@ -1828,23 +2164,25 @@ var AUDIO = {
 
   function choose(value) {
     if (state.results.length > state.qIndex) return;
-    var q = UNITS[state.unitIndex].questions[state.qIndex];
+    var q = quizQuestions()[state.qIndex];
     state.picked = value;
-    state.results = state.results.concat([{ ok: value === q.answer, retry: false }]);
+    state.results = state.results.concat([{ ok: value === q.answer, retry: false, wrong: value === q.answer ? "" : value }]);
     speak(q.sentence);
     render();
   }
 
   function finishWrite(ok, retry) {
-    var q = UNITS[state.unitIndex].questions[state.qIndex];
+    var q = quizQuestions()[state.qIndex];
+    var wrong = retry ? (state.pendingWrong || state.draft || "") : (!ok ? (state.draft || state.pendingWrong || "") : "");
     state.picked = state.draft || " ";
-    state.results = state.results.concat([{ ok: ok, retry: !!retry }]);
+    state.results = state.results.concat([{ ok: ok, retry: !!retry, wrong: wrong }]);
+    state.pendingWrong = "";
     speak(q.sentence);
     render();
   }
 
   function submitWrite() {
-    var q = UNITS[state.unitIndex].questions[state.qIndex];
+    var q = quizQuestions()[state.qIndex];
     if (state.results.length > state.qIndex) return;
     var text = state.draft || "";
     if (!normalize(text)) return;
@@ -1852,6 +2190,7 @@ var AUDIO = {
       finishWrite(state.attempts === 0, state.attempts > 0);
       return;
     }
+    if (!state.pendingWrong) state.pendingWrong = text;
     state.attempts += 1;
     state.picked = text;
     if (state.attempts >= 2) finishWrite(false, false);
@@ -1859,19 +2198,18 @@ var AUDIO = {
   }
 
   function next() {
-    var unit = UNITS[state.unitIndex];
+    var total = quizQuestions().length;
     state.picked = "";
     resetWrite();
-    if (state.qIndex + 1 < unit.questions.length) { state.qIndex += 1; render(); return; }
-    state.scores[unit.id] = { correct: correctCount(state.results), total: unit.questions.length };
-    state.screen = "score";
-    render();
+    if (state.qIndex + 1 < total) { state.qIndex += 1; render(); return; }
+    endRound();
   }
 
   function retryUnit() {
     state.qIndex = 0;
     state.results = [];
     state.picked = "";
+    clearPractice();
     resetWrite();
     state.seed += 1;
     state.screen = "quiz";
@@ -1884,6 +2222,8 @@ var AUDIO = {
     state.qIndex = 0;
     state.results = [];
     state.picked = "";
+    clearPractice();
+    state.fromBook = false;
     resetWrite();
     state.screen = "rule";
     render();
@@ -1965,6 +2305,14 @@ var AUDIO = {
       el("p", { class: "caption", text: "點朋友，聽名字。 Tap a friend." }),
       friends,
       facePanel(),
+      el("div", { class: "card book-gate" },
+        el("p", { class: "kicker", text: "我的錯題本" }),
+        el("p", { class: "sublead", text: bookCount() ? ("這台裝置有 " + bookCount() + " 題錯題。選一種玩法再練。") : "答錯的題會留在這台裝置，之後可以再練。" }),
+        el("div", { class: "actions" },
+          el("a", { class: "btn primary", href: "choice.html?book=open" }, "選擇題錯題本"),
+          el("a", { class: "btn", href: "write.html?book=open" }, "手寫錯題本")
+        )
+      ),
       cards,
       el("p", { class: "links" },
         el("a", { href: "../chiikawa-grammar-u9-16/index.html" }, "Unit 9–16 文法"),
@@ -2015,6 +2363,7 @@ var AUDIO = {
       el("p", { class: "caption", text: "點朋友，聽名字。 Tap a friend." }),
       friends,
       facePanel(),
+      btn("我的錯題本 · " + bookCount() + " 題", openBook, "ghost", "book"),
       btn("全部挑戰 Play all · " + totalQuestions() + " 題", startAll, "sun play-all", "all"),
       list,
       el("p", { class: "links" },
@@ -2066,11 +2415,12 @@ var AUDIO = {
 
   function renderQuiz(app) {
     var u = UNITS[state.unitIndex];
-    var q = u.questions[state.qIndex];
+    var round = quizQuestions();
+    var q = round[state.qIndex];
     var finished = state.results.length > state.qIndex;
     var writeRetry = MODE === "write" && !finished && state.attempts === 1;
     var stars = el("ol", { class: "mini-stars" });
-    u.questions.forEach(function (_, i) {
+    round.forEach(function (_, i) {
       var mark = "☆";
       var cls = "";
       if (i < state.results.length) {
@@ -2080,10 +2430,10 @@ var AUDIO = {
       }
       stars.appendChild(el("li", { class: cls, text: mark }));
     });
-    var pct = Math.round((state.results.length / u.questions.length) * 100);
+    var pct = Math.round((state.results.length / round.length) * 100);
     var top = el("div", { class: "quiz-top" },
-      el("p", { class: "unit-label", text: "Unit " + u.id + " · " + u.title }),
-      el("p", { class: "q-count", text: "第 " + (state.qIndex + 1) + " 題 / 共 " + u.questions.length + " 題" }),
+      el("p", { class: "unit-label", text: (state.practice ? "錯題練習 · " : "Unit " + u.id + " · ") + u.title }),
+      el("p", { class: "q-count", text: "第 " + (state.qIndex + 1) + " 題 / 共 " + round.length + " 題" }),
       el("div", { class: "bar", "aria-hidden": "true" }, el("span", { style: "width:" + pct + "%" })),
       stars
     );
@@ -2193,9 +2543,9 @@ var AUDIO = {
       text.appendChild(el("p", { class: "spoken", lang: "en", text: q.sentence }));
       text.appendChild(el("p", { class: "meaning", text: q.meaning }));
       if (!(rec && (rec.ok || rec.retry))) text.appendChild(el("p", { class: "hint-line", text: q.hint }));
-      var last = state.qIndex + 1 >= u.questions.length;
+      var last = state.qIndex + 1 >= round.length;
       var actions = el("div", { class: "actions" });
-      actions.appendChild(btn(last ? "看成績 Score" : "下一題 Next", next, "primary", "next"));
+      actions.appendChild(btn(last ? (state.practice ? "看結果" : "完成") : "下一題 Next", next, "primary", "next"));
       actions.appendChild(btn("再聽一次 Listen", function () { speak(q.sentence); }, "ghost", "listen"));
       text.appendChild(actions);
       var fb = el("div", { class: "feedback " + (ok ? "ok" : "bad") + (q.challenge && ok ? " challenge" : ""), role: "status" },
@@ -2205,6 +2555,7 @@ var AUDIO = {
       card.appendChild(fb);
     }
     var homeRow = el("div", { class: "stack" });
+    if (state.practice) homeRow.appendChild(btn("先停下來", stopPractice, "ghost", "stop-practice"));
     homeRow.appendChild(btn("回首頁 Home", goHome, "ghost", "home"));
     app.appendChild(el("section", {}, top, card, homeRow));
   }
@@ -2230,20 +2581,9 @@ var AUDIO = {
       mini.appendChild(el("li", { class: cls, text: mark }));
     });
     card.appendChild(mini);
-    if (correct < total) {
-      var missed = el("div", { class: "stack" });
-      u.questions.forEach(function (q, i) {
-        if (state.results[i] && (state.results[i].ok || state.results[i].retry)) return;
-        var row = el("div", { class: "unit-score" });
-        row.appendChild(el("span", { class: "name", lang: "en", text: q.sentence }));
-        var listen = el("button", { type: "button", class: "btn tiny", text: "聽" });
-        listen.addEventListener("click", function () { speak(q.sentence); });
-        row.appendChild(listen);
-        missed.appendChild(row);
-      });
-      card.appendChild(missed);
-    }
+    if (!(state.mistakeItems && state.mistakeItems.length)) card.appendChild(el("p", { class: "sublead", text: "這單元沒有錯題，你好棒！" }));
     var actions = el("div", { class: "actions" });
+    if (state.mistakeItems && state.mistakeItems.length) actions.appendChild(btn("錯題整理", function () { state.screen = "mistakes"; render(); }, "primary", "mistakes"));
     actions.appendChild(btn("再玩一次 Retry", retryUnit, "primary", "retry"));
     if (state.mode === "all") {
       var last = state.unitIndex + 1 >= UNITS.length;
@@ -2296,6 +2636,9 @@ var AUDIO = {
     else if (state.screen === "rule") renderRule(app);
     else if (state.screen === "quiz") renderQuiz(app);
     else if (state.screen === "score") renderScore(app);
+    else if (state.screen === "mistakes") renderMistakes(app);
+    else if (state.screen === "book") renderBook(app);
+    else if (state.screen === "cleared") renderCleared(app);
     else renderFinal(app);
     if (PAGE !== "gate" && state.screen === "quiz" && (state.results.length > state.qIndex || state.attempts === 1)) {
       var fb = app.querySelector(".feedback");
@@ -2321,6 +2664,7 @@ var AUDIO = {
     function start() {
       var brand = document.getElementById("brand");
       if (brand) brand.addEventListener("click", goHome);
+      if (PAGE !== "gate" && typeof location !== "undefined" && String(location.search || "").indexOf("book=open") >= 0) state.screen = "book";
       render();
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
