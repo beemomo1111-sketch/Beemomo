@@ -1572,6 +1572,8 @@ var AUDIO = {
       btn("全部挑戰 Play all · " + totalQuestions() + " 題", startAll, "sun play-all", "all"),
       list,
       el("p", { class: "links" },
+        el("a", { href: "../chiikawa-grammar-u9-16/index.html" }, "Unit 9–16 文法"),
+        " · ",
         el("a", { href: "../pronoun-adventure/index.html" }, "代名詞第一回"),
         " · ",
         el("a", { href: "../pronoun-adventure-2/index.html" }, "代名詞第二回")

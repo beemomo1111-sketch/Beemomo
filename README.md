@@ -8,7 +8,7 @@
 
 - 遊戲資料夾：[pronoun-adventure/](pronoun-adventure/)
 - 用瀏覽器打開 [pronoun-adventure/index.html](pronoun-adventure/index.html) 就能玩，不需要安裝或建置。
-- 網站首頁 [index.html](index.html) 會進入同一個遊戲。
+- 網站首頁 [index.html](index.html) 列出下面每一個遊戲。
 
 在 GitHub 啟用 Pages（Settings > Pages，從 main 分支部署）之後，可以在這裡玩：
 
@@ -31,3 +31,13 @@ Units 1–8 對齊文法課本：a/an、規則複數（+s / +es）、be 動詞�
 - 遊戲資料夾：[chiikawa-grammar/](chiikawa-grammar/)
 - 用瀏覽器打開 [chiikawa-grammar/index.html](chiikawa-grammar/index.html) 就能玩。
 - 線上玩：https://beemomo1111-sketch.github.io/Beemomo/chiikawa-grammar/
+
+## 吉伊卡哇文法 Unit 9–16
+
+Units 9–16 對齊同一套文法課本：Be + 形容詞、a/an/the、have/has、don't/doesn't have、Do/Does 問句、所有格、can/can't、Can 問句，再加上期末總複習。每單元 10 題加 2 題挑戰，期末也是 12 題。首頁可以選選擇題或手寫輸入。
+
+- 遊戲資料夾：[chiikawa-grammar-u9-16/](chiikawa-grammar-u9-16/)
+- 用瀏覽器打開 [chiikawa-grammar-u9-16/index.html](chiikawa-grammar-u9-16/index.html) 就能選玩法。
+- 選擇題：https://beemomo1111-sketch.github.io/Beemomo/chiikawa-grammar-u9-16/choice.html
+- 手寫輸入：https://beemomo1111-sketch.github.io/Beemomo/chiikawa-grammar-u9-16/write.html
+- 線上首頁：https://beemomo1111-sketch.github.io/Beemomo/chiikawa-grammar-u9-16/
