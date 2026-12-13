@@ -713,3 +713,45 @@ a.unit-card { text-decoration: none; color: inherit; }
 .mark-good { background: #c8f3dc; border-radius: 8px; padding: 0 4px; }
 .hint-pop { margin: 8px 0 0; font-size: 18px; font-weight: 800; color: #8a5a12; }
 .mini-stars li.retry { opacity: 1; }
+
+a.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.book-gate { margin: 8px 0 14px; }
+
+.mistake-kicker { margin: 16px 0 0; font-size: 22px; font-weight: 800; }
+
+.mistake-card {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 18px;
+  background: #fff;
+  border: 3px solid #ffd0e3;
+}
+
+.mistake-card.spell { border-color: #e6c15a; background: #fffbeb; }
+
+.mistake-card .prompt-en,
+.mistake-card .prompt-zh { margin: 4px 0; }
+
+.mistake-photo { margin-bottom: 8px; }
+.mistake-photo .photo-scene,
+.mistake-photo .scene { height: 140px; max-height: 140px; }
+
+.mistake-tag {
+  display: inline-block;
+  margin: 4px 6px 4px 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e7f8ee;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.mistake-tag.spell-tag { background: #ffe08a; }
