@@ -664,3 +664,52 @@ body { overflow-x: hidden; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+a.unit-card { text-decoration: none; color: inherit; }
+
+.write-box { margin-top: 12px; }
+
+.write-input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 96px;
+  margin: 0;
+  padding: 14px 16px;
+  border: 4px solid #e56b93;
+  border-radius: 18px;
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.4;
+  resize: vertical;
+}
+
+.write-input:focus {
+  outline: 3px solid #7c6bff;
+  outline-offset: 2px;
+}
+
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.tile {
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: #fff4c2;
+  border: 3px solid #e6c15a;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.diff-line { margin: 4px 0 0; font-size: 20px; font-weight: 800; line-height: 1.5; }
+.mark-bad { background: #ffd0dc; border-radius: 8px; padding: 0 4px; }
+.mark-good { background: #c8f3dc; border-radius: 8px; padding: 0 4px; }
+.hint-pop { margin: 8px 0 0; font-size: 18px; font-weight: 800; color: #8a5a12; }
+.mini-stars li.retry { opacity: 1; }

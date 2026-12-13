@@ -26,11 +26,13 @@ https://beemomo1111-sketch.github.io/Beemomo/pronoun-adventure/
 
 ## 吉伊卡哇英文文法大冒險
 
-Units 1–8 對齊文法課本：a/an、規則複數（+s / +es）、be 動詞、問句。每單元 10 題，最後再加 2 題挑戰。看圖、點答案、聽句子。手機和 iPad 直向都可以玩。
+Units 1–8 對齊文法課本：a/an、規則複數（+s / +es）、be 動詞、縮寫、否定、問句、this/that、who/what。每單元 18 題課本題，最後再加 2 題挑戰。另外有 Unit 1–2、3–6、7–8 三回複習，各 16 題。首頁可以選選擇題或手寫輸入。手寫版忽略大小寫和句尾標點，縮寫和完整式都算對。
 
 - 遊戲資料夾：[chiikawa-grammar/](chiikawa-grammar/)
-- 用瀏覽器打開 [chiikawa-grammar/index.html](chiikawa-grammar/index.html) 就能玩。
-- 線上玩：https://beemomo1111-sketch.github.io/Beemomo/chiikawa-grammar/
+- 用瀏覽器打開 [chiikawa-grammar/index.html](chiikawa-grammar/index.html) 就能選玩法。
+- 選擇題：https://beemomo1111-sketch.github.io/Beemomo/chiikawa-grammar/choice.html
+- 手寫輸入：https://beemomo1111-sketch.github.io/Beemomo/chiikawa-grammar/write.html
+- 線上首頁：https://beemomo1111-sketch.github.io/Beemomo/chiikawa-grammar/
 
 ## 吉伊卡哇文法 Unit 9–16
 

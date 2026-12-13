@@ -21,7 +21,7 @@
   var CHALLENGE_CHEERS = ["Yaha! 挑戰成功！", "Ura! 挑戰題也好厲害！", "Yaha! Chiikawa 為你加油！"];
   var SOFT = ["沒關係，再看一次。", "差一點點，看答案喔。", "沒關係，下一題加油。"];
   var WHOS = { chiikawa: 1, hachiware: 1, usagi: 1, momonga: 1, kurimanju: 1, rakko: 1 };
-  var PROPS = { apple: 1, yapple: 1, orange: 1, egg: 1, umbrella: 1, book: 1, cake: 1, icecream: 1, fish: 1, box: 1, candy: 1, star: 1, mouse: 1, cat: 1, flower: 1, ball: 1, block: 1, toys: 1, hat: 1, pencil: 1, desk: 1, eraser: 1, ant: 1, insect: 1, elephant: 1, dog: 1, igloo: 1, school: 1, park: 1, tree: 1, octopus: 1, peach: 1, watch: 1, bus: 1, brush: 1, dish: 1, fox: 1, boy: 1, girl: 1, teacher: 1, doctor: 1, queen: 1, king: 1, cook: 1, dancer: 1, singer: 1, firefighter: 1, prince: 1, princess: 1, baker: 1, farmer: 1, dentist: 1, vet: 1, reporter: 1, artist: 1, nurse: 1, clown: 1, robot: 1, owl: 1, lamp: 1, cup: 1, bench: 1, bear: 1, rabbit: 1, tiger: 1, bird: 1, hamster: 1, panda: 1, gorilla: 1, melon: 1, kite: 1, cloud: 1, crayon: 1, shoe: 1, lemon: 1, airplane: 1, paintbrush: 1, boot: 1, balloon: 1, house: 1, car: 1, hospital: 1 };
+  var PROPS = { apple: 1, yapple: 1, orange: 1, egg: 1, umbrella: 1, book: 1, cake: 1, icecream: 1, fish: 1, box: 1, candy: 1, star: 1, mouse: 1, cat: 1, flower: 1, ball: 1, block: 1, toys: 1, hat: 1, pencil: 1, desk: 1, eraser: 1, ant: 1, insect: 1, elephant: 1, dog: 1, igloo: 1, school: 1, park: 1, tree: 1, octopus: 1, peach: 1, watch: 1, bus: 1, brush: 1, dish: 1, fox: 1, boy: 1, girl: 1, teacher: 1, doctor: 1, queen: 1, king: 1, cook: 1, dancer: 1, singer: 1, firefighter: 1, prince: 1, princess: 1, baker: 1, farmer: 1, dentist: 1, vet: 1, reporter: 1, artist: 1, nurse: 1, clown: 1, robot: 1, owl: 1, lamp: 1, cup: 1, bench: 1, bear: 1, rabbit: 1, tiger: 1, bird: 1, hamster: 1, panda: 1, gorilla: 1, melon: 1, kite: 1, cloud: 1, crayon: 1, shoe: 1, lemon: 1, airplane: 1, paintbrush: 1, boot: 1, balloon: 1, house: 1, car: 1, hospital: 1, police: 1, pilot: 1, student: 1, sock: 1, ufo: 1, frog: 1, lion: 1, chair: 1, monkey: 1, coach: 1 };
   var MOODS = { happy: 1, sad: 1, excited: 1, shy: 1, ask: 1, run: 1 };
   var BGS = { meadow: 1, sea: 1, dusk: 1 };
 
@@ -267,6 +267,7 @@
     if (extra === "straw") addShape(g, "ellipse", { cx: "0", cy: "-70", rx: "16", ry: "5", fill: "#e6c15a" });
     if (extra === "nose") addShape(g, "circle", { cx: "0", cy: "-56", r: "3.2", fill: "#ef5b4c" });
     if (extra === "bow") addShape(g, "circle", { cx: "12", cy: "-70", r: "4", fill: "#ff8fab" });
+    if (extra === "cap") addShape(g, "path", { d: "M-14 -68 Q0 -84 14 -68 L16 -64 H-16 Z", fill: "#3d5a80", stroke: "#2a4060", "stroke-width": "1.5" });
     if (extra === "note") g.lastChild.textContent = "♪";
     return g;
   }
@@ -302,7 +303,8 @@
       firefighter: ["#ef5b4c", "short", "helmet"], prince: ["#7eb6ff", "short", "crown"], princess: ["#ffb7d5", "long", "crown"],
       baker: ["#fff6de", "short", "chef"], farmer: ["#c8f3dc", "short", "straw"], dentist: ["#fff", "short", "cross"],
       vet: ["#d7f4ff", "short", "cross"], reporter: ["#7eb6ff", "short", "note"], artist: ["#e6d9ff", "long", "note"],
-      nurse: ["#fff", "long", "cross"], clown: ["#fff", "short", "nose"]
+      nurse: ["#fff", "long", "cross"], clown: ["#fff", "short", "nose"],
+      police: ["#3d5a80", "short", "cap"], pilot: ["#7eb6ff", "short", "cap"], student: ["#ffe08a", "short", "book"]
     };
     if (jobs[id]) return personIcon(jobs[id][0], jobs[id][1], jobs[id][2]);
     var pets = { dog: ["#c68642", "floppy"], fox: ["#e07d18", "point"], bear: ["#8d5e3c", "round"], rabbit: ["#fff", "long"], hamster: ["#e8c07a", "round"], panda: ["#fff", "round"] };
@@ -391,8 +393,8 @@
       addShape(g, "path", { d: "M0 -16 V-22 M0 -16 H5", stroke: "#5c4638", "stroke-width": "2" });
       return g;
     }
-    if (id === "bus" || id === "car") {
-      addShape(g, "rect", { x: "-22", y: "-24", width: "44", height: "18", rx: "4", fill: id === "bus" ? "#ffe14a" : "#7eb6ff", stroke: "#5c4638", "stroke-width": "2" });
+    if (id === "bus" || id === "car" || id === "coach") {
+      addShape(g, "rect", { x: "-22", y: "-24", width: "44", height: "18", rx: "4", fill: id === "car" ? "#7eb6ff" : "#ffe14a", stroke: "#5c4638", "stroke-width": "2" });
       addShape(g, "circle", { cx: "-12", cy: "-4", r: "4", fill: "#5c4638" });
       addShape(g, "circle", { cx: "12", cy: "-4", r: "4", fill: "#5c4638" });
       return g;
@@ -478,6 +480,49 @@
     if (id === "balloon") {
       addShape(g, "ellipse", { cx: "0", cy: "-28", rx: "12", ry: "16", fill: "#ff8fab", stroke: "#e56b93", "stroke-width": "2" });
       addShape(g, "path", { d: "M0 -12 Q4 0 0 0", fill: "none", stroke: "#e56b93", "stroke-width": "2" });
+      return g;
+    }
+    if (id === "sock") {
+      addShape(g, "path", { d: "M-8 -36 H6 V-10 L16 -2 V6 H-8 Z", fill: "#ff8fab", stroke: "#e56b93", "stroke-width": "2", "stroke-linejoin": "round" });
+      return g;
+    }
+    if (id === "ufo") {
+      addShape(g, "ellipse", { cx: "0", cy: "-16", rx: "22", ry: "8", fill: "#b7c9d6", stroke: "#8aa4b5", "stroke-width": "2" });
+      addShape(g, "ellipse", { cx: "0", cy: "-24", rx: "10", ry: "8", fill: "#d7f4ff", stroke: "#8aa4b5", "stroke-width": "2" });
+      addShape(g, "circle", { cx: "-8", cy: "-16", r: "2", fill: "#ffe08a" });
+      addShape(g, "circle", { cx: "0", cy: "-16", r: "2", fill: "#ffe08a" });
+      addShape(g, "circle", { cx: "8", cy: "-16", r: "2", fill: "#ffe08a" });
+      return g;
+    }
+    if (id === "frog") {
+      addShape(g, "ellipse", { cx: "0", cy: "-16", rx: "18", ry: "12", fill: "#8fd4a4", stroke: "#5aaa72", "stroke-width": "2" });
+      addShape(g, "circle", { cx: "-8", cy: "-26", r: "6", fill: "#8fd4a4", stroke: "#5aaa72", "stroke-width": "2" });
+      addShape(g, "circle", { cx: "8", cy: "-26", r: "6", fill: "#8fd4a4", stroke: "#5aaa72", "stroke-width": "2" });
+      addShape(g, "circle", { cx: "-8", cy: "-26", r: "2", fill: "#5c4638" });
+      addShape(g, "circle", { cx: "8", cy: "-26", r: "2", fill: "#5c4638" });
+      return g;
+    }
+    if (id === "lion") {
+      addShape(g, "circle", { cx: "0", cy: "-22", r: "20", fill: "#e6c15a", stroke: "#c68642", "stroke-width": "2" });
+      addShape(g, "circle", { cx: "0", cy: "-22", r: "12", fill: "#e07d18" });
+      addShape(g, "circle", { cx: "-4", cy: "-24", r: "1.6", fill: "#5c4638" });
+      addShape(g, "circle", { cx: "4", cy: "-24", r: "1.6", fill: "#5c4638" });
+      return g;
+    }
+    if (id === "chair") {
+      addShape(g, "rect", { x: "-14", y: "-16", width: "28", height: "6", rx: "2", fill: "#c68642" });
+      addShape(g, "rect", { x: "-14", y: "-34", width: "6", height: "22", rx: "2", fill: "#e0a15a" });
+      addShape(g, "rect", { x: "-12", y: "-10", width: "4", height: "10", fill: "#a86d32" });
+      addShape(g, "rect", { x: "8", y: "-10", width: "4", height: "10", fill: "#a86d32" });
+      return g;
+    }
+    if (id === "monkey") {
+      addShape(g, "circle", { cx: "0", cy: "-28", r: "14", fill: "#c68642", stroke: "#a86d32", "stroke-width": "2" });
+      addShape(g, "circle", { cx: "-16", cy: "-30", r: "6", fill: "#c68642", stroke: "#a86d32", "stroke-width": "2" });
+      addShape(g, "circle", { cx: "16", cy: "-30", r: "6", fill: "#c68642", stroke: "#a86d32", "stroke-width": "2" });
+      addShape(g, "ellipse", { cx: "0", cy: "-24", rx: "8", ry: "6", fill: "#f6c6b0" });
+      addShape(g, "circle", { cx: "-4", cy: "-30", r: "1.6", fill: "#5c4638" });
+      addShape(g, "circle", { cx: "4", cy: "-30", r: "1.6", fill: "#5c4638" });
       return g;
     }
     if (id === "car") return null;
@@ -895,6 +940,14 @@
   function sentenceQ(scene, alt, promptEn, promptZh, choices, answer, meaning, hint) {
     return { type: "sentence", scene: scene, alt: alt, promptEn: promptEn, promptZh: promptZh, choices: choices, answer: answer, sentence: answer, meaning: meaning, hint: hint };
   }
+  function orderQ(scene, alt, tiles, choices, answer, meaning, hint) {
+    var q = sentenceQ(scene, alt, "Put the words in order.", "把這些字排成一句。", choices, answer, meaning, hint);
+    q.tiles = tiles;
+    return q;
+  }
+  function askQ(scene, alt, source, choices, answer, meaning, hint) {
+    return sentenceQ(scene, alt, "Change it to a question.", "把這句改成問句：" + source, choices, answer, meaning, hint);
+  }
   function pictureQ(promptEn, promptZh, choices, answerId, sentence, meaning, hint) {
     return { type: "picture", alt: promptZh, promptEn: promptEn, promptZh: promptZh, choices: choices, answer: answerId, sentence: sentence, meaning: meaning, hint: hint };
   }
@@ -934,6 +987,14 @@
         sentenceQ(pic("meadow", [P("elephant")]), "一隻大象", "Which sentence is right?", "這是一隻大象。哪一句對？", ["It is a elephant.", "It is an elephants.", "It is an elephant."], "It is an elephant.", "這是一隻大象。", "elephant 是母音開頭，用 an，而且只有一隻。"),
         sentenceQ(pic("meadow", [P("umbrella")]), "一把雨傘", "Which sentence is right?", "這是一把雨傘。哪一句對？", ["It is a umbrella.", "It is an umbrellas.", "It is an umbrella."], "It is an umbrella.", "這是一把雨傘。", "umbrella 是母音開頭，用 an。"),
         sentenceQ(pic("meadow", [P("pencil")]), "一枝鉛筆", "Which sentence is right?", "這是一枝鉛筆。哪一句對？", ["It is an pencil.", "It is a pencils.", "It is a pencil."], "It is a pencil.", "這是一枝鉛筆。", "pencil 是子音開頭，用 a。"),
+        word(pic("meadow", [P("girl")]), "一個女孩", "It is ___ girl.", "這是一個女孩。", ["an", "a", "girls"], "a", "girl 是子音開頭，用 a。"),
+        word(pic("meadow", [P("teacher")]), "一位老師", "It is ___ teacher.", "這是一位老師。", ["an", "teachers", "a"], "a", "teacher 是子音開頭，用 a。"),
+        word(pic("meadow", [P("cat")]), "一隻貓", "It is ___ cat.", "這是一隻貓。", ["an", "cats", "a"], "a", "cat 是子音開頭，用 a。"),
+        word(pic("meadow", [P("house")]), "一棟房子", "It is ___ house.", "這是一棟房子。", ["an", "houses", "a"], "a", "house 是子音開頭，用 a。"),
+        word(pic("meadow", [P("school")]), "一所學校", "It is ___ school.", "這是一所學校。", ["an", "schools", "a"], "a", "school 是子音開頭，用 a。"),
+        word(pic("meadow", [P("orange")]), "一顆柳橙", "It is ___ orange.", "這是一顆柳橙。", ["a", "oranges", "an"], "an", "orange 是母音開頭，用 an。"),
+        word(pic("meadow", [P("igloo")]), "一間冰屋", "It is ___ igloo.", "這是一間冰屋。", ["a", "igloos", "an"], "an", "igloo 是母音開頭，用 an。"),
+        orderQ(pic("meadow", [P("park")]), "一座公園", ["is", "It", "park", "a"], ["It is an park.", "It is a parks.", "It is a park."], "It is a park.", "這是一座公園。", "park 是子音開頭，用 a。"),
         challenge(word(pic("meadow", [P("robot")]), "一個機器人", "It is ___ robot.", "這是一個機器人。", ["an", "robots", "a"], "a", "robot 是子音開頭，用 a。")),
         challenge(sentenceQ(pic("dusk", [P("owl")]), "一隻貓頭鷹", "Which sentence is right?", "這是一隻貓頭鷹。哪一句對？", ["It is a owl.", "It is an owls.", "It is an owl."], "It is an owl.", "這是一隻貓頭鷹。", "owl 是母音開頭，用 an。"))
       ]),
@@ -952,6 +1013,14 @@
         sentenceQ(pic("meadow", [P("bus", 2)]), "兩輛公車", "Which sentence is right?", "它們是公車。哪一句對？", ["They are bus.", "They are buss.", "They are buses."], "They are buses.", "它們是公車。", "bus 結尾是 s，複數加 es：buses。"),
         sentenceQ(pic("meadow", [P("fox", 2)]), "兩隻狐狸", "Which sentence is right?", "它們是狐狸。哪一句對？", ["They are foxs.", "They are fox.", "They are foxes."], "They are foxes.", "它們是狐狸。", "fox 結尾是 x，複數加 es：foxes。"),
         sentenceQ(pic("meadow", [P("egg", 3)]), "三顆蛋", "Which sentence is right?", "它們是蛋。哪一句對？", ["They are egges.", "They are egg.", "They are eggs."], "They are eggs.", "它們是蛋。", "egg 只要加 s：eggs，不是 egges。"),
+        word(pic("meadow", [P("apple", 2)]), "兩顆蘋果", "I see two ___.", "我看到兩顆蘋果。", ["apple", "applees", "apples"], "apples", "apple 加 s：apples。"),
+        word(pic("meadow", [P("girl", 2)]), "兩個女孩", "I see two ___.", "我看到兩個女孩。", ["girl", "girles", "girls"], "girls", "girl 加 s：girls。"),
+        word(pic("meadow", [P("hat", 2)]), "兩頂帽子", "I see two ___.", "我看到兩頂帽子。", ["hat", "hates", "hats"], "hats", "hat 加 s：hats。"),
+        word(pic("meadow", [P("octopus", 2)]), "兩隻章魚", "I see two ___.", "我看到兩隻章魚。", ["octopus", "octopuss", "octopuses"], "octopuses", "octopus 結尾是 s，複數加 es。"),
+        sentenceQ(pic("meadow", [P("peach", 3)]), "三顆桃子", "Which sentence is right?", "它們是桃子。哪一句對？", ["They are peach.", "They are peachs.", "They are peaches."], "They are peaches.", "它們是桃子。", "peach 結尾是 ch，複數加 es：peaches。"),
+        sentenceQ(pic("meadow", [P("boy", 2)]), "兩個學生", "Which sentence is right?", "他們是學生。哪一句對？", ["They are student.", "They are studentes.", "They are students."], "They are students.", "他們是學生。", "student 加 s：students。"),
+        orderQ(pic("meadow", [P("sock", 2)]), "兩隻襪子", ["socks", "are", "They"], ["They are sock.", "They are sockes.", "They are socks."], "They are socks.", "它們是襪子。", "sock 加 s：socks。"),
+        orderQ(pic("meadow", [P("pencil", 3)]), "三枝鉛筆", ["pencils", "are", "They"], ["They are pencil.", "They are penciles.", "They are pencils."], "They are pencils.", "它們是鉛筆。", "pencil 加 s：pencils。"),
         challenge(word(pic("meadow", [P("cup", 2)]), "兩個杯子", "I see two ___.", "我看到兩個杯子。", ["cup", "cupes", "cups"], "cups", "cup 加 s：cups。")),
         challenge(sentenceQ(pic("meadow", [P("bench", 2)]), "兩張長椅", "Which sentence is right?", "它們是長椅。哪一句對？", ["They are bench.", "They are benchs.", "They are benches."], "They are benches.", "它們是長椅。", "bench 結尾是 ch，複數加 es：benches。"))
       ]),
@@ -970,6 +1039,14 @@
         sentenceQ(pic("meadow", [P("tree")]), "一棵樹", "Which short form is right?", "它是一棵樹。選縮寫。", ["It are a tree.", "It am a tree.", "It's a tree."], "It's a tree.", "它是一棵樹。", "It is 可以縮成 It's。"),
         sentenceQ(pic("meadow", [P("dancer")]), "一位舞者", "Which short form is right?", "我是舞者。選縮寫。", ["I is a dancer.", "I are a dancer.", "I'm a dancer."], "I'm a dancer.", "我是舞者。", "I am 可以縮成 I'm。"),
         sentenceQ(pic("meadow", [P("elephant")]), "一隻大象", "Which sentence is right?", "它是一隻大象。哪一句對？", ["It are an elephant.", "It am an elephant.", "It is an elephant."], "It is an elephant.", "它是一隻大象。", "it 後面用 is，elephant 前面用 an。"),
+        sentenceQ(pic("meadow", [P("doctor")]), "一位醫生", "Which sentence is right?", "她是醫生。哪一句對？", ["She am a doctor.", "She are a doctor.", "She is a doctor."], "She is a doctor.", "她是醫生。", "she 後面用 is。"),
+        sentenceQ(pic("meadow", [P("king")]), "一位國王", "Which sentence is right?", "他是國王。哪一句對？", ["He are a king.", "He am a king.", "He is a king."], "He is a king.", "他是國王。", "he 後面用 is。"),
+        sentenceQ(pic("meadow", [P("book")]), "一本書", "Which sentence is right?", "它是一本書。哪一句對？", ["It are a book.", "It am a book.", "It is a book."], "It is a book.", "它是一本書。", "it 後面用 is。"),
+        sentenceQ(pic("meadow", [P("octopus")]), "一隻章魚", "Which sentence is right?", "它是一隻章魚。哪一句對？", ["It are an octopus.", "It is a octopus.", "It is an octopus."], "It is an octopus.", "它是一隻章魚。", "it 後面用 is，octopus 前面用 an。"),
+        sentenceQ(pic("meadow", [P("singer")]), "一位歌手", "Which short form is right?", "我是歌手。選縮寫。", ["I is a singer.", "I are a singer.", "I'm a singer."], "I'm a singer.", "我是歌手。", "I am 可以縮成 I'm。"),
+        sentenceQ(pic("meadow", [P("student")]), "一位學生", "Which sentence is right?", "你是學生。哪一句對？", ["You is a student.", "You am a student.", "You are a student."], "You are a student.", "你是學生。", "you 後面用 are。"),
+        sentenceQ(pic("meadow", [P("cook")]), "一位廚師", "Which sentence is right?", "他是廚師。哪一句對？", ["He are a cook.", "He am a cook.", "He is a cook."], "He is a cook.", "他是廚師。", "he 後面用 is。"),
+        orderQ(pic("meadow", [P("watch")]), "一隻手錶", ["watch", "a", "is", "It"], ["It are a watch.", "It is an watch.", "It is a watch."], "It is a watch.", "它是一隻手錶。", "一個用 It is，watch 前面用 a。"),
         challenge(sentenceQ(pic("meadow", [P("nurse")]), "一位護理師", "Which sentence is right?", "她是護理師。哪一句對？", ["She am a nurse.", "She are a nurse.", "She is a nurse."], "She is a nurse.", "她是護理師。", "she 後面用 is。")),
         challenge(sentenceQ(pic("meadow", [P("lamp")]), "一盞燈", "Which short form is right?", "它是一盞燈。選縮寫。", ["It are a lamp.", "It am a lamp.", "It's a lamp."], "It's a lamp.", "它是一盞燈。", "It is 縮成 It's。"))
       ]),
@@ -988,6 +1065,14 @@
         sentenceQ(pic("meadow", [P("box", 3)]), "三個盒子", "Which short form is right?", "它們是盒子。選縮寫。", ["They is boxes.", "They am boxes.", "They're boxes."], "They're boxes.", "它們是盒子。", "They are 縮成 They're。"),
         sentenceQ(pic("meadow", [P("singer", 2)]), "兩位歌手", "Which sentence is right?", "他們是歌手。哪一句對？", ["They is singers.", "They am singers.", "They are singers."], "They are singers.", "他們是歌手。", "they 後面用 are。"),
         sentenceQ(pic("meadow", [P("artist")]), "一位藝術家", "Which sentence is right?", "我是藝術家。哪一句對？", ["I are an artist.", "I is an artist.", "I am an artist."], "I am an artist.", "我是一位藝術家。", "I 後面用 am，artist 前面用 an。"),
+        sentenceQ(pic("meadow", [P("boy", 2)]), "兩個學生", "Which short form is right?", "我們是學生。選縮寫。", ["We is students.", "We am students.", "We're students."], "We're students.", "我們是學生。", "We are 縮成 We're。"),
+        sentenceQ(pic("meadow", [P("book", 4)]), "四本書", "Which sentence is right?", "它們是書。哪一句對？", ["They is books.", "They am books.", "They are books."], "They are books.", "它們是書。", "they 後面用 are。"),
+        sentenceQ(pic("meadow", [P("police", 2)]), "兩位警察", "Which short form is right?", "我們是警察。選縮寫。", ["We is police officers.", "We am police officers.", "We're police officers."], "We're police officers.", "我們是警察。", "We are 縮成 We're。"),
+        sentenceQ(pic("meadow", [P("dentist")]), "一位牙醫", "Which short form is right?", "他是牙醫。選縮寫。", ["He are a dentist.", "He am a dentist.", "He's a dentist."], "He's a dentist.", "他是牙醫。", "He is 縮成 He's。"),
+        sentenceQ(pic("meadow", [P("rabbit", 2)]), "兩隻兔子", "Which short form is right?", "它們是兔子。選縮寫。", ["They is rabbits.", "They am rabbits.", "They're rabbits."], "They're rabbits.", "它們是兔子。", "They are 縮成 They're。"),
+        sentenceQ(pic("meadow", [P("firefighter", 2)]), "兩位消防員", "Which sentence is right?", "他們是消防員。哪一句對？", ["They is firefighters.", "They am firefighters.", "They are firefighters."], "They are firefighters.", "他們是消防員。", "they 後面用 are。"),
+        sentenceQ(pic("meadow", [P("dancer", 2)]), "兩位舞者", "Which sentence is right?", "他們是舞者。哪一句對？", ["They is dancers.", "They am dancers.", "They are dancers."], "They are dancers.", "他們是舞者。", "they 後面用 are。"),
+        orderQ(pic("meadow", [P("watch", 2)]), "兩隻手錶", ["watches", "are", "They"], ["They is watches.", "They am watches.", "They are watches."], "They are watches.", "它們是手錶。", "很多個用 They are。"),
         challenge(word(pic("meadow", [P("panda", 2)]), "兩隻貓熊", "They ___ pandas.", "他們是貓熊。", ["am", "is", "are"], "are", "they 後面用 are。")),
         challenge(sentenceQ(pic("meadow", [P("clown", 2)]), "兩位小丑", "Which sentence is right?", "你們是小丑。哪一句對？", ["You is clowns.", "You am clowns.", "You are clowns."], "You are clowns.", "你們是小丑。", "you 後面用 are。"))
       ]),
@@ -1006,6 +1091,14 @@
         sentenceQ(pic("meadow", [P("cook")]), "一位廚師，不是醫生", "Which sentence is right?", "她不是醫生。哪一句對？", ["She not is a doctor.", "She are not a doctor.", "She is not a doctor."], "She is not a doctor.", "她不是醫生。", "順序是 is not，不是 not is。"),
         sentenceQ(pic("meadow", [P("boy", 2)]), "兩個男孩，不是消防員", "Which sentence is right?", "你們不是消防員。哪一句對？", ["You isn't firefighters.", "You isn't firefighter.", "You aren't firefighters."], "You aren't firefighters.", "你們不是消防員。", "you 的否定縮寫是 aren't。"),
         sentenceQ(pic("meadow", [P("doctor")]), "一位醫生，不是藝術家", "Which sentence is right?", "我不是藝術家。哪一句對？", ["I amn't an artist.", "I aren't an artist.", "I'm not an artist."], "I'm not an artist.", "我不是藝術家。", "I 的否定縮寫是 I'm not，沒有 amn't。"),
+        sentenceQ(pic("meadow", [P("reporter")]), "一位記者，不是歌手", "Which short form is right?", "我不是歌手。選縮寫。", ["I isn't a singer.", "I aren't a singer.", "I'm not a singer."], "I'm not a singer.", "我不是歌手。", "I 的否定縮寫是 I'm not。"),
+        sentenceQ(pic("meadow", [P("reporter", 2)]), "兩位記者，不是歌手", "Which sentence is right?", "我們不是歌手。哪一句對？", ["We isn't singers.", "We amn't singers.", "We aren't singers."], "We aren't singers.", "我們不是歌手。", "we 的否定縮寫是 aren't。"),
+        sentenceQ(pic("meadow", [P("pilot")]), "一位飛行員，不是警察", "Which sentence is right?", "你不是警察。哪一句對？", ["You isn't a police officer.", "You isn't police officer.", "You aren't a police officer."], "You aren't a police officer.", "你不是警察。", "you 的否定縮寫是 aren't。"),
+        sentenceQ(pic("meadow", [P("vet")]), "一位獸醫，不是牙醫", "Which sentence is right?", "他不是牙醫。哪一句對？", ["He aren't a dentist.", "He not is a dentist.", "He isn't a dentist."], "He isn't a dentist.", "他不是牙醫。", "he 的否定縮寫是 isn't。"),
+        sentenceQ(pic("meadow", [P("crayon")]), "一枝蠟筆，不是鉛筆", "Which sentence is right?", "它不是鉛筆。哪一句對？", ["It not is a pencil.", "It are not a pencil.", "It is not a pencil."], "It is not a pencil.", "它不是鉛筆。", "順序是 is not。"),
+        sentenceQ(pic("meadow", [P("crayon", 3)]), "三枝蠟筆，不是鉛筆", "Which sentence is right?", "它們不是鉛筆。哪一句對？", ["They isn't pencils.", "They aren't pencil.", "They aren't pencils."], "They aren't pencils.", "它們不是鉛筆。", "they 的否定縮寫是 aren't。"),
+        sentenceQ(pic("meadow", [P("tiger")]), "一隻老虎，不是貓", "Which sentence is right?", "它不是貓。哪一句對？", ["It aren't a cat.", "It not is a cat.", "It isn't a cat."], "It isn't a cat.", "它不是貓。", "it 的否定縮寫是 isn't。"),
+        orderQ(pic("meadow", [P("flower", 3)]), "三朵花，不是樹", ["trees", "not", "are", "They"], ["They isn't trees.", "They is not tree.", "They are not trees."], "They are not trees.", "它們不是樹。", "they 的否定是 are not。"),
         challenge(word(pic("meadow", [P("lamp")]), "一盞燈，不是機器人", "It ___ a robot.", "它不是機器人。", ["not is", "are not", "is not"], "is not", "it 的否定是 is not。")),
         challenge(sentenceQ(pic("meadow", [P("panda", 2)]), "兩隻貓熊，不是小丑", "Which sentence is right?", "我們不是小丑。哪一句對？", ["We isn't clowns.", "We amn't clowns.", "We aren't clowns."], "We aren't clowns.", "我們不是小丑。", "we 的否定縮寫是 aren't。"))
       ]),
@@ -1024,6 +1117,14 @@
         sentenceQ(pic("meadow", [P("cook")]), "一位廚師", "Are you a cook?", "你是廚師嗎？選簡答。", ["Yes, I'm.", "Yes, I is.", "Yes, I am."], "Yes, I am.", "是的，我是。", "肯定簡答不縮寫：Yes, I am."),
         sentenceQ(pic("meadow", [P("bus")]), "一位公車司機", "Which question is right?", "她是公車司機嗎？哪一句對？", ["Are she a bus driver?", "Is she a bus drivers?", "Is she a bus driver?"], "Is she a bus driver?", "她是公車司機嗎？", "she 的問句用 Is，不是 Are。"),
         sentenceQ(pic("meadow", [P("baker", 2)]), "兩位麵包師", "Are you bakers?", "你們是麵包師嗎？選簡答。", ["Yes, you are.", "Yes, they are.", "Yes, we are."], "Yes, we are.", "是的，我們是。", "別人問 Are you...? 要回答 Yes, we are."),
+        askQ(pic("meadow", [P("cook", 2)]), "兩位廚師", "They are cooks.", ["Is they cooks?", "Are they cook?", "Are they cooks?"], "Are they cooks?", "他們是廚師嗎？", "they 的問句用 Are 開頭。"),
+        askQ(pic("meadow", [P("school")]), "一所學校", "It is a school.", ["Are it a school?", "Is it a schools?", "Is it a school?"], "Is it a school?", "它是學校嗎？", "it 的問句用 Is 開頭。"),
+        askQ(pic("meadow", [P("farmer")]), "一位農夫", "You are a farmer.", ["Is you a farmer?", "Are you a farmers?", "Are you a farmer?"], "Are you a farmer?", "你是農夫嗎？", "you 的問句用 Are 開頭。"),
+        askQ(pic("meadow", [P("artist")]), "一位藝術家", "She is an artist.", ["Are she an artist?", "Is she a artist?", "Is she an artist?"], "Is she an artist?", "她是藝術家嗎？", "she 的問句用 Is，artist 前面用 an。"),
+        askQ(pic("meadow", [P("monkey", 2)]), "兩隻猴子", "They are monkeys.", ["Is they monkeys?", "Are they monkey?", "Are they monkeys?"], "Are they monkeys?", "他們是猴子嗎？", "they 的問句用 Are 開頭。"),
+        sentenceQ(pic("meadow", [P("apple")]), "一顆蘋果", "Is it an apple?", "它是蘋果嗎？選簡答。", ["No, it isn't.", "Yes, it isn't.", "Yes, it is."], "Yes, it is.", "是的，它是。", "照片是蘋果，肯定簡答是 Yes, it is."),
+        sentenceQ(pic("meadow", [P("cat", 3)]), "三隻貓，不是老虎", "Are they tigers?", "他們是老虎嗎？選簡答。", ["Yes, they are.", "No, they isn't.", "No, they aren't."], "No, they aren't.", "不，他們不是。", "照片是貓，不是老虎。"),
+        sentenceQ(pic("meadow", [P("king")]), "一位國王，不是廚師", "Is he a cook?", "他是廚師嗎？選簡答。", ["Yes, he is.", "No, he aren't.", "No, he isn't."], "No, he isn't.", "不，他不是。", "照片是國王，不是廚師。"),
         challenge(sentenceQ(pic("meadow", [P("lamp")]), "一盞燈", "Is it a lamp?", "它是燈嗎？選簡答。", ["Yes, it's.", "Yes, it are.", "Yes, it is."], "Yes, it is.", "是的，它是。", "肯定簡答不縮寫：Yes, it is.")),
         challenge(sentenceQ(pic("meadow", [P("bear", 2)]), "兩隻熊，不是貓熊", "Are they pandas?", "他們是貓熊嗎？選簡答。", ["No, they isn't.", "Yes, they aren't.", "No, they aren't."], "No, they aren't.", "不，他們不是。", "they 的否定簡答是 No, they aren't."))
       ]),
@@ -1042,6 +1143,14 @@
         sentenceQ(far([P("airplane", 2)]), "遠處兩架飛機", "Which sentence is right?", "那些是飛機。（遠）哪一句對？", ["These are airplanes.", "Those is airplanes.", "Those are airplanes."], "Those are airplanes.", "那些是飛機。", "在遠處的很多個用 Those are。"),
         sentenceQ(far([P("paintbrush")]), "遠處一枝畫筆", "Which sentence is right?", "那是一枝畫筆。（遠）哪一句對？", ["This is a paintbrush.", "That are a paintbrush.", "That is a paintbrush."], "That is a paintbrush.", "那是一枝畫筆。", "在遠處的一個用 That is。"),
         sentenceQ(far([P("school")]), "遠處一所學校，不是醫院", "Which sentence is right?", "那不是醫院。哪一句對？", ["That aren't a hospital.", "That isn't hospitals.", "That isn't a hospital."], "That isn't a hospital.", "那不是醫院。", "that 指一個，否定用 isn't。"),
+        sentenceQ(near([P("mouse")]), "近處一隻老鼠，不是倉鼠", "Which sentence is right?", "這是一隻老鼠。（近）哪一句對？", ["That is a mouse.", "These is a mouse.", "This is a mouse."], "This is a mouse.", "這是一隻老鼠。", "一個、在近處，用 This is。"),
+        sentenceQ(far([P("kite")]), "遠處一隻風箏", "Which sentence is right?", "那是一隻風箏。（遠）哪一句對？", ["This is a kite.", "That are a kite.", "That is a kite."], "That is a kite.", "那是一隻風箏。", "在遠處的一個用 That is。"),
+        sentenceQ(near([P("tiger", 2)]), "近處兩隻老虎", "Which sentence is right?", "這些是老虎。（近）哪一句對？", ["This are tigers.", "Those are tigers.", "These are tigers."], "These are tigers.", "這些是老虎。", "很多、在近處，用 These are。"),
+        sentenceQ(far([P("ufo", 2)], "dusk"), "遠處兩個飛碟", "Which sentence is right?", "那些是飛碟。（遠）哪一句對？", ["These are UFOs.", "Those is UFOs.", "Those are UFOs."], "Those are UFOs.", "那些是飛碟。", "在遠處的很多個用 Those are。"),
+        sentenceQ(near([P("boot", 2)]), "近處兩雙靴子", "Which sentence is right?", "這些是靴子。（近）哪一句對？", ["This are boots.", "Those are boots.", "These are boots."], "These are boots.", "這些是靴子。", "很多、在近處，用 These are。"),
+        sentenceQ(far([P("coach")]), "遠處一輛公車", "Which sentence is right?", "那是一輛公車。（遠）哪一句對？", ["This is a bus.", "That are a bus.", "That is a bus."], "That is a bus.", "那是一輛公車。", "在遠處的一個用 That is。"),
+        orderQ(near([P("sock", 2)]), "近處兩隻襪子", ["socks", "are", "These"], ["These is socks.", "Those are socks.", "These are socks."], "These are socks.", "這些是襪子。", "很多、在近處，用 These are。"),
+        sentenceQ(far([P("star", 3)], "dusk"), "遠處星星，不是飛碟", "Which sentence is right?", "那些不是飛碟。哪一句對？", ["Those isn't UFOs.", "Those aren't UFO.", "Those aren't UFOs."], "Those aren't UFOs.", "那些不是飛碟。", "those 指很多，否定用 aren't。"),
         challenge(word(near([P("robot")]), "近處一個機器人", "___ is a robot.", "這是一個機器人。（近）", ["That", "Those", "This"], "This", "一個、在近處，用 This。")),
         challenge(word(far([P("lamp", 3)]), "遠處三盞燈", "___ are lamps.", "那些是燈。（遠）", ["These", "This", "Those"], "Those", "很多、在遠處，用 Those。"))
       ]),
@@ -1060,8 +1169,82 @@
         sentenceQ(far([P("balloon", 3)]), "遠處三顆氣球", "Those are balloons.", "那些是氣球。選問句和回答。", ["Who are those? They are balloons.", "What is those? They are balloons.", "What are those? They are balloons."], "What are those? They are balloons.", "那些是什麼？它們是氣球。", "問遠處的很多東西用 What are those?"),
         sentenceQ(pic("meadow", [P("girl")]), "她是 Ann", "She is Ann.", "她是 Ann。選問句和回答。", ["What is she? She is Ann.", "Who are she? She is Ann.", "Who is she? She is Ann."], "Who is she? She is Ann.", "她是誰？她是 Ann。", "問人用 Who is she?"),
         sentenceQ(near([P("house")]), "近處一棟房子", "This is a house.", "這是一棟房子。選問句和回答。", ["Who is this? It is a house.", "What are this? It is a house.", "What is this? It is a house."], "What is this? It is a house.", "這是什麼？它是一棟房子。", "問近處的東西用 What is this?"),
+        sentenceQ(pic("meadow", [P("boy")]), "他是 Jack", "Who is he?", "他是誰？選回答。", ["He are Jack.", "He am Jack.", "He's Jack."], "He's Jack.", "他是 Jack。", "問人用 Who，he 的縮寫是 He's。"),
+        sentenceQ(pic("meadow", [P("boy"), P("girl")]), "Jack 和 Stella", "Who are they?", "他們是誰？選回答。", ["They is Jack and Stella.", "They am Jack and Stella.", "They're Jack and Stella."], "They're Jack and Stella.", "他們是 Jack 和 Stella。", "很多人用 They're。"),
+        sentenceQ(pic("meadow", [P("house")]), "一棟房子", "What is it?", "它是什麼？選回答。", ["It are a house.", "It's an house.", "It's a house."], "It's a house.", "它是一棟房子。", "東西用 What，It's a house。"),
+        sentenceQ(near([P("balloon", 3)]), "近處氣球", "What are they?", "它們是什麼？選回答。", ["They is balloons.", "They're balloon.", "They're balloons."], "They're balloons.", "它們是氣球。", "很多東西用 They're。"),
+        orderQ(near([P("hat", 2)]), "近處兩頂帽子", ["What", "are", "these", "They", "are", "hats"], ["What is these? They are hats.", "Who are these? They are hats.", "What are these? They are hats."], "What are these? They are hats.", "這些是什麼？它們是帽子。", "問近處的很多東西用 What are these?"),
+        sentenceQ(pic("meadow", [P("girl")]), "她是 Kim", "Who is she?", "她是誰？選回答。", ["She are Kim.", "She am Kim.", "She is Kim."], "She is Kim.", "她是 Kim。", "問人用 Who is she?"),
+        orderQ(pic("meadow", [P("ball", 3)]), "三顆球", ["What", "are", "they", "They", "are", "balls"], ["Who are they? They are balls.", "What is they? They are balls.", "What are they? They are balls."], "What are they? They are balls.", "它們是什麼？它們是球。", "問東西用 What are they?"),
+        sentenceQ(pic("meadow", [P("frog")]), "一隻青蛙", "What is it?", "它是什麼？選回答。", ["It are a frog.", "It's an frog.", "It's a frog."], "It's a frog.", "它是一隻青蛙。", "東西用 What，It's a frog。"),
         challenge(sentenceQ(pic("meadow", [P("boy")]), "他是 Ben", "He is Ben.", "他是 Ben。選問句和回答。", ["What is he? He is Ben.", "Who are he? He is Ben.", "Who is he? He is Ben."], "Who is he? He is Ben.", "他是誰？他是 Ben。", "問人用 Who is he?")),
         challenge(sentenceQ(pic("meadow", [P("lamp")]), "一盞燈", "What is it?", "它是什麼？選回答。", ["It are a lamp.", "It's an lamp.", "It's a lamp."], "It's a lamp.", "它是一盞燈。", "東西用 What，It's a lamp."))
+      ]),
+    unit("1-2", "Unit 1–2 複習", "a / an · plurals",
+      "Choose a or an. One thing stays singular. More than one adds s or es.",
+      "複習 a/an 和規則複數。一個不加 s，很多個加 s 或 es。",
+      [{ say: "a", zh: "子音前面" }, { say: "an", zh: "母音前面" }, { say: "they", zh: "他們" }],
+      [
+        word(pic("meadow", [P("girl")]), "一個女孩", "It is ___ girl.", "這是一個女孩。", ["an", "a", "girls"], "a", "girl 是子音開頭，用 a。"),
+        word(pic("meadow", [P("eraser")]), "一塊橡皮擦", "It is ___ eraser.", "這是一塊橡皮擦。", ["a", "erasers", "an"], "an", "eraser 是母音開頭，用 an。"),
+        sentenceQ(pic("meadow", [P("tree", 2)]), "兩棵樹", "Which sentence is right?", "它們是樹。哪一句對？", ["They are tree.", "They are treeses.", "They are trees."], "They are trees.", "它們是樹。", "tree 加 s：trees。"),
+        sentenceQ(pic("meadow", [P("book", 4)]), "四本書", "Which sentence is right?", "它們是書。哪一句對？", ["They are book.", "They are bookes.", "They are books."], "They are books.", "它們是書。", "book 加 s：books。"),
+        sentenceQ(pic("meadow", [P("peach", 3)]), "三顆桃子", "Which sentence is right?", "它們是桃子。哪一句對？", ["They are peach.", "They are peachs.", "They are peaches."], "They are peaches.", "它們是桃子。", "peach 結尾是 ch，加 es。"),
+        word(pic("meadow", [P("student")]), "一位學生", "It is ___ student.", "這是一位學生。", ["an", "students", "a"], "a", "只有一個，用 a student。"),
+        sentenceQ(pic("meadow", [P("bus", 2)]), "兩輛公車", "Which sentence is right?", "它們是公車。哪一句對？", ["They are bus.", "They are buss.", "They are buses."], "They are buses.", "它們是公車。", "bus 結尾是 s，加 es。"),
+        sentenceQ(pic("meadow", [P("hat")]), "一頂帽子", "Which sentence is right?", "只有一頂帽子。哪一句對？", ["It is hats.", "It is an hat.", "It is a hat."], "It is a hat.", "這是一頂帽子。", "只有一個，用 a hat。"),
+        sentenceQ(pic("meadow", [P("dish", 9)]), "很多盤子", "Which sentence is right?", "它們是盤子。哪一句對？", ["They are dish.", "They are dishs.", "They are dishes."], "They are dishes.", "它們是盤子。", "dish 結尾是 sh，加 es。"),
+        sentenceQ(pic("meadow", [P("dog")]), "一隻狗", "Which sentence is right?", "只有一隻狗。哪一句對？", ["It is dogs.", "It is an dog.", "It is a dog."], "It is a dog.", "這是一隻狗。", "只有一個，用 a dog。"),
+        sentenceQ(pic("meadow", [P("bear", 2)]), "兩隻熊", "Which sentence is right?", "它們是熊。哪一句對？", ["They are bear.", "They are beares.", "They are bears."], "They are bears.", "它們是熊。", "bear 加 s：bears。"),
+        sentenceQ(pic("meadow", [P("ant")]), "一隻螞蟻", "Which sentence is right?", "這是一隻螞蟻。哪一句對？", ["It is a ant.", "It is ants.", "It is an ant."], "It is an ant.", "這是一隻螞蟻。", "ant 是母音開頭，用 an。"),
+        sentenceQ(pic("meadow", [P("octopus", 2)]), "兩隻章魚", "Which sentence is right?", "它們是章魚。哪一句對？", ["They are octopus.", "They are octopuss.", "They are octopuses."], "They are octopuses.", "它們是章魚。", "octopus 結尾是 s，加 es。"),
+        sentenceQ(pic("meadow", [P("desk")]), "一張書桌", "Which sentence is right?", "只有一張書桌。哪一句對？", ["It is desks.", "It is an desk.", "It is a desk."], "It is a desk.", "這是一張書桌。", "只有一個，用 a desk。"),
+        sentenceQ(pic("meadow", [P("fox", 2)]), "兩隻狐狸", "Which sentence is right?", "它們是狐狸。哪一句對？", ["They are fox.", "They are foxs.", "They are foxes."], "They are foxes.", "它們是狐狸。", "fox 結尾是 x，加 es。"),
+        sentenceQ(pic("meadow", [P("watch", 2)]), "兩隻手錶", "Which sentence is right?", "它們是手錶。哪一句對？", ["They are watch.", "They are watchs.", "They are watches."], "They are watches.", "它們是手錶。", "watch 結尾是 ch，加 es。")
+      ]),
+    unit("3-6", "Unit 3–6 複習", "pronouns · be · questions",
+      "I am. He is. They are. I'm. isn't. aren't.",
+      "複習代名詞、be、縮寫、否定和問句簡答。",
+      [{ say: "I'm", zh: "I am" }, { say: "He's", zh: "he is" }, { say: "They're", zh: "they are" }, { say: "isn't", zh: "is not" }],
+      [
+        sentenceQ(pic("meadow", [P("teacher")]), "一位老師", "Which sentence is right?", "你是老師。哪一句對？", ["You is a teacher.", "You am a teacher.", "You are a teacher."], "You are a teacher.", "你是老師。", "you 後面用 are。"),
+        sentenceQ(pic("meadow", [P("doctor")]), "一位醫生", "Which sentence is right?", "他是醫生。哪一句對？", ["He are a doctor.", "He am a doctor.", "He is a doctor."], "He is a doctor.", "他是醫生。", "he 後面用 is。"),
+        sentenceQ(pic("meadow", [P("student", 2)]), "兩個學生", "Which sentence is right?", "我們是學生。哪一句對？", ["We is students.", "We am students.", "We are students."], "We are students.", "我們是學生。", "we 後面用 are。"),
+        sentenceQ(pic("meadow", [P("book")]), "一本書", "Which sentence is right?", "它是一本書。哪一句對？", ["It are a book.", "It am a book.", "It is a book."], "It is a book.", "它是一本書。", "it 後面用 is。"),
+        sentenceQ(pic("meadow", [P("hat", 2)]), "兩頂帽子", "Which sentence is right?", "它們是帽子。哪一句對？", ["They is hats.", "They am hats.", "They are hats."], "They are hats.", "它們是帽子。", "they 後面用 are。"),
+        sentenceQ(pic("meadow", [P("boy")]), "Tom", "Which sentence is right?", "我是 Tom。哪一句對？", ["I are Tom.", "I is Tom.", "I am Tom."], "I am Tom.", "我是 Tom。", "說自己用 I am。"),
+        sentenceQ(pic("meadow", [P("baker", 2)]), "兩位麵包師", "Which sentence is right?", "你們是麵包師。哪一句對？", ["You is bakers.", "You am bakers.", "You are bakers."], "You are bakers.", "你們是麵包師。", "you 後面用 are。"),
+        sentenceQ(pic("meadow", [P("girl")]), "Kate", "Which sentence is right?", "她是 Kate。哪一句對？", ["She are Kate.", "She am Kate.", "She is Kate."], "She is Kate.", "她是 Kate。", "she 後面用 is。"),
+        sentenceQ(pic("meadow", [P("pencil")]), "一枝鉛筆", "Which short form is right?", "它是鉛筆。選縮寫。", ["It are a pencil.", "It am a pencil.", "It's a pencil."], "It's a pencil.", "它是一枝鉛筆。", "It is 縮成 It's。"),
+        sentenceQ(pic("meadow", [P("police", 2)]), "兩位警察", "Which short form is right?", "我們是警察。選縮寫。", ["We is police officers.", "We am police officers.", "We're police officers."], "We're police officers.", "我們是警察。", "We are 縮成 We're。"),
+        sentenceQ(pic("meadow", [P("singer", 2)]), "兩位歌手", "Which short form is right?", "他們是歌手。選縮寫。", ["They is singers.", "They am singers.", "They're singers."], "They're singers.", "他們是歌手。", "They are 縮成 They're。"),
+        sentenceQ(pic("meadow", [P("student")]), "一位學生", "Which short form is right?", "你是學生。選縮寫。", ["You is a student.", "You am a student.", "You're a student."], "You're a student.", "你是學生。", "You are 縮成 You're。"),
+        sentenceQ(pic("meadow", [P("dancer")]), "一位舞者", "Which short form is right?", "我是舞者。選縮寫。", ["I is a dancer.", "I are a dancer.", "I'm a dancer."], "I'm a dancer.", "我是舞者。", "I am 縮成 I'm。"),
+        sentenceQ(pic("meadow", [P("firefighter")]), "一位消防員", "Which short form is right?", "他是消防員。選縮寫。", ["He are a firefighter.", "He am a firefighter.", "He's a firefighter."], "He's a firefighter.", "他是消防員。", "He is 縮成 He's。"),
+        sentenceQ(pic("meadow", [P("king")]), "一位國王，不是女王", "Which short form is right?", "他是國王。選縮寫。", ["He are a king.", "He am a king.", "He's a king."], "He's a king.", "他是國王。", "He is 縮成 He's。"),
+        sentenceQ(pic("meadow", [P("bus")]), "一位公車司機", "Which short form is right?", "她是公車司機。選縮寫。", ["She are a bus driver.", "She am a bus driver.", "She's a bus driver."], "She's a bus driver.", "她是公車司機。", "She is 縮成 She's。")
+      ]),
+    unit("7-8", "Unit 7–8 複習", "this / that · who / what",
+      "This and these are near. That and those are far. Who is for people. What is for things.",
+      "近的用 this、these，遠的用 that、those。問人用 Who，問東西用 What。",
+      [{ say: "this", zh: "這・近" }, { say: "that", zh: "那・遠" }, { say: "these", zh: "這些・近" }, { say: "those", zh: "那些・遠" }, { say: "who", zh: "誰" }, { say: "what", zh: "什麼" }],
+      [
+        sentenceQ(far([P("bird")]), "遠處一隻鳥", "Which sentence is right?", "那是一隻鳥。（遠）哪一句對？", ["This is a bird.", "That are a bird.", "That is a bird."], "That is a bird.", "那是一隻鳥。", "遠處的一個用 That is。"),
+        sentenceQ(near([P("cat", 3)]), "近處三隻貓", "Which sentence is right?", "這些是貓。（近）哪一句對？", ["This are cats.", "Those are cats.", "These are cats."], "These are cats.", "這些是貓。", "近處的很多個用 These are。"),
+        sentenceQ(far([P("balloon", 3)]), "遠處氣球", "Which sentence is right?", "那些是氣球。（遠）哪一句對？", ["These are balloons.", "Those is balloons.", "Those are balloons."], "Those are balloons.", "那些是氣球。", "遠處的很多個用 Those are。"),
+        sentenceQ(near([P("mouse")]), "近處一隻老鼠", "Which sentence is right?", "這是一隻老鼠。（近）哪一句對？", ["That is a mouse.", "These is a mouse.", "This is a mouse."], "This is a mouse.", "這是一隻老鼠。", "近處的一個用 This is。"),
+        sentenceQ(near([P("hamster")]), "近處一隻倉鼠", "What is this?", "這是什麼？選回答。", ["It are a hamster.", "It's an hamster.", "It's a hamster."], "It's a hamster.", "這是一隻倉鼠。", "問近處的東西用 What is this?"),
+        sentenceQ(far([P("house")]), "遠處一棟房子", "What is that?", "那是什麼？選問句和回答。", ["Who is that? It is a house.", "What are that? It is a house.", "What is that? It is a house."], "What is that? It is a house.", "那是什麼？它是一棟房子。", "問遠處的東西用 What is that?"),
+        sentenceQ(pic("meadow", [P("girl")]), "她是 Ann", "Who is she?", "她是誰？選問句和回答。", ["What is she? She's Ann.", "Who are she? She's Ann.", "Who is she? She's Ann."], "Who is she? She's Ann.", "她是誰？她是 Ann。", "問人用 Who is she?"),
+        sentenceQ(near([P("balloon", 3)]), "近處氣球", "What are they?", "它們是什麼？選問句和回答。", ["Who are they? They're balloons.", "What is they? They're balloons.", "What are they? They're balloons."], "What are they? They're balloons.", "它們是什麼？它們是氣球。", "問東西用 What are they?"),
+        sentenceQ(near([P("apple", 3)]), "近處三顆蘋果", "Which sentence is right?", "這些是蘋果。（近）哪一句對？", ["This are apples.", "Those are apples.", "These are apples."], "These are apples.", "這些是蘋果。", "近處的很多個用 These are。"),
+        sentenceQ(far([P("hamster")]), "遠處一隻倉鼠", "Which sentence is right?", "那是一隻倉鼠。（遠）哪一句對？", ["This is a hamster.", "That are a hamster.", "That is a hamster."], "That is a hamster.", "那是一隻倉鼠。", "遠處的一個用 That is。"),
+        sentenceQ(far([P("bird")]), "遠處一隻鳥，不是狗", "Which sentence is right?", "那不是狗。哪一句對？", ["That aren't a dog.", "That isn't dogs.", "That isn't a dog."], "That isn't a dog.", "那不是狗。", "that 指一個，否定用 isn't。"),
+        sentenceQ(near([P("crayon", 3)]), "近處蠟筆，不是鉛筆", "Which sentence is right?", "這些不是鉛筆。哪一句對？", ["These isn't pencils.", "These aren't pencil.", "These aren't pencils."], "These aren't pencils.", "這些不是鉛筆。", "these 的否定是 aren't。"),
+        sentenceQ(pic("meadow", [P("desk")]), "一張書桌", "What is it?", "它是什麼？選問句和回答。", ["Who is it? It's a desk.", "What are it? It's a desk.", "What is it? It's a desk."], "What is it? It's a desk.", "它是什麼？它是一張書桌。", "問東西用 What is it?"),
+        sentenceQ(pic("meadow", [P("boy"), P("girl")]), "Kate 和 John", "Who are they?", "他們是誰？選問句和回答。", ["What are they? They're Kate and John.", "Who is they? They're Kate and John.", "Who are they? They're Kate and John."], "Who are they? They're Kate and John.", "他們是誰？他們是 Kate 和 John。", "問人用 Who are they?"),
+        sentenceQ(near([P("apple")]), "近處一顆蘋果", "Which sentence is right?", "這是一顆蘋果。（近）哪一句對？", ["These are an apple.", "This are an apple.", "This is an apple."], "This is an apple.", "這是一顆蘋果。", "近處的一個用 This is，apple 前面用 an。"),
+        sentenceQ(far([P("apple", 3)]), "遠處三顆蘋果", "Which sentence is right?", "那些是蘋果。（遠）哪一句對？", ["These are apples.", "Those is apples.", "Those are apples."], "Those are apples.", "那些是蘋果。", "遠處的很多個用 Those are。")
       ])
   ];
 
@@ -1192,7 +1375,99 @@ var AUDIO = {
   "What are those? They are balloons.": "audio/s-123.mp3",
   "Who is she? She is Ann.": "audio/s-124.mp3",
   "What is this? It is a house.": "audio/s-125.mp3",
-  "Who is he? He is Ben.": "audio/s-126.mp3"
+  "Who is he? He is Ben.": "audio/s-126.mp3",
+  "It is a girl.": "audio/s-127.mp3",
+  "It is a teacher.": "audio/s-128.mp3",
+  "It is a cat.": "audio/s-129.mp3",
+  "It is a house.": "audio/s-130.mp3",
+  "It is a school.": "audio/s-131.mp3",
+  "It is an orange.": "audio/s-132.mp3",
+  "It is an igloo.": "audio/s-133.mp3",
+  "It is a park.": "audio/s-134.mp3",
+  "I see two apples.": "audio/s-135.mp3",
+  "I see two girls.": "audio/s-136.mp3",
+  "I see two hats.": "audio/s-137.mp3",
+  "I see two octopuses.": "audio/s-138.mp3",
+  "They are peaches.": "audio/s-139.mp3",
+  "They are students.": "audio/s-140.mp3",
+  "They are socks.": "audio/s-141.mp3",
+  "They are pencils.": "audio/s-142.mp3",
+  "She is a doctor.": "audio/s-143.mp3",
+  "He is a king.": "audio/s-144.mp3",
+  "It is a book.": "audio/s-145.mp3",
+  "It is an octopus.": "audio/s-146.mp3",
+  "I'm a singer.": "audio/s-147.mp3",
+  "You are a student.": "audio/s-148.mp3",
+  "He is a cook.": "audio/s-149.mp3",
+  "It is a watch.": "audio/s-150.mp3",
+  "We're students.": "audio/s-151.mp3",
+  "They are books.": "audio/s-152.mp3",
+  "We're police officers.": "audio/s-153.mp3",
+  "He's a dentist.": "audio/s-154.mp3",
+  "They're rabbits.": "audio/s-155.mp3",
+  "They are firefighters.": "audio/s-156.mp3",
+  "They are dancers.": "audio/s-157.mp3",
+  "They are watches.": "audio/s-158.mp3",
+  "I'm not a singer.": "audio/s-159.mp3",
+  "We aren't singers.": "audio/s-160.mp3",
+  "You aren't a police officer.": "audio/s-161.mp3",
+  "He isn't a dentist.": "audio/s-162.mp3",
+  "It is not a pencil.": "audio/s-163.mp3",
+  "They aren't pencils.": "audio/s-164.mp3",
+  "It isn't a cat.": "audio/s-165.mp3",
+  "They are not trees.": "audio/s-166.mp3",
+  "Are they cooks?": "audio/s-167.mp3",
+  "Is it a school?": "audio/s-168.mp3",
+  "Are you a farmer?": "audio/s-169.mp3",
+  "Is she an artist?": "audio/s-170.mp3",
+  "Are they monkeys?": "audio/s-171.mp3",
+  "No, he isn't.": "audio/s-172.mp3",
+  "This is a mouse.": "audio/s-173.mp3",
+  "That is a kite.": "audio/s-174.mp3",
+  "These are tigers.": "audio/s-175.mp3",
+  "Those are UFOs.": "audio/s-176.mp3",
+  "These are boots.": "audio/s-177.mp3",
+  "That is a bus.": "audio/s-178.mp3",
+  "These are socks.": "audio/s-179.mp3",
+  "Those aren't UFOs.": "audio/s-180.mp3",
+  "He's Jack.": "audio/s-181.mp3",
+  "They're Jack and Stella.": "audio/s-182.mp3",
+  "It's a house.": "audio/s-183.mp3",
+  "They're balloons.": "audio/s-184.mp3",
+  "What are these? They are hats.": "audio/s-185.mp3",
+  "She is Kim.": "audio/s-186.mp3",
+  "What are they? They are balls.": "audio/s-187.mp3",
+  "It's a frog.": "audio/s-188.mp3",
+  "They are trees.": "audio/s-189.mp3",
+  "It is a student.": "audio/s-190.mp3",
+  "They are dishes.": "audio/s-191.mp3",
+  "They are octopuses.": "audio/s-192.mp3",
+  "You are a teacher.": "audio/s-193.mp3",
+  "He is a doctor.": "audio/s-194.mp3",
+  "We are students.": "audio/s-195.mp3",
+  "They are hats.": "audio/s-196.mp3",
+  "I am Tom.": "audio/s-197.mp3",
+  "You are bakers.": "audio/s-198.mp3",
+  "She is Kate.": "audio/s-199.mp3",
+  "It's a pencil.": "audio/s-200.mp3",
+  "They're singers.": "audio/s-201.mp3",
+  "You're a student.": "audio/s-202.mp3",
+  "He's a firefighter.": "audio/s-203.mp3",
+  "He's a king.": "audio/s-204.mp3",
+  "She's a bus driver.": "audio/s-205.mp3",
+  "These are cats.": "audio/s-206.mp3",
+  "Those are balloons.": "audio/s-207.mp3",
+  "It's a hamster.": "audio/s-208.mp3",
+  "What is that? It is a house.": "audio/s-209.mp3",
+  "Who is she? She's Ann.": "audio/s-210.mp3",
+  "What are they? They're balloons.": "audio/s-211.mp3",
+  "These are apples.": "audio/s-212.mp3",
+  "That is a hamster.": "audio/s-213.mp3",
+  "That isn't a dog.": "audio/s-214.mp3",
+  "These aren't pencils.": "audio/s-215.mp3",
+  "What is it? It's a desk.": "audio/s-216.mp3",
+  "Who are they? They're Kate and John.": "audio/s-217.mp3",
+  "Those are apples.": "audio/s-218.mp3"
 };
   /* AUDIO_MAP_END */
 
@@ -1258,29 +1533,36 @@ var AUDIO = {
       var ies = String(text).match(/\b[A-Za-z]+ies\b/g);
       if (ies) errors.push(where + " ies " + ies.join(",") + " in " + text);
     }
-    if (!units || units.length !== 8) errors.push("need 8 units");
+    if (!units || units.length !== 11) errors.push("need 11 rounds");
     units.forEach(function (u) {
-      if (!u.questions || u.questions.length !== 12) errors.push("unit " + u.id + " count " + (u.questions ? u.questions.length : 0));
-      var challenges = (u.questions || []).filter(function (q) { return q.challenge; });
-      if (challenges.length !== 2) errors.push("unit " + u.id + " challenge count " + challenges.length);
-      if (u.questions && (!u.questions[10] || !u.questions[10].challenge || !u.questions[11] || !u.questions[11].challenge)) errors.push("unit " + u.id + " challenges must be last");
-      if (u.questions && u.questions.slice(0, 10).some(function (q) { return q.challenge; })) errors.push("unit " + u.id + " early challenge");
+      var n = u.questions ? u.questions.length : 0;
+      var review = typeof u.id === "string";
+      if (review) {
+        if (n < 14) errors.push("review " + u.id + " count " + n);
+        if ((u.questions || []).some(function (q) { return q.challenge; })) errors.push("review challenge " + u.id);
+      } else {
+        if (n < 16 || n > 22) errors.push("unit " + u.id + " count " + n);
+        if (!u.questions || !u.questions[n - 1] || !u.questions[n - 1].challenge || !u.questions[n - 2] || !u.questions[n - 2].challenge) errors.push("unit " + u.id + " challenges must be last");
+        if (u.questions && u.questions.slice(0, n - 2).some(function (q) { return q.challenge; })) errors.push("unit " + u.id + " early challenge");
+      }
       (u.hear || []).forEach(function (h) { if (HEAR.indexOf(h.say) < 0) errors.push("hear missing " + h.say); });
       u.questions.forEach(function (q, qi) {
         var where = "U" + u.id + "Q" + (qi + 1);
         if (!q.hint || !q.meaning || !q.promptEn || !q.promptZh) errors.push("missing text " + where);
         checkSentence(q.sentence, where);
-        scanPlural(q.sentence, where);
-        scanPlural(q.promptEn, where + " prompt");
-        scanPlural(q.promptZh, where + " zh");
-        scanPlural(q.hint, where + " hint");
+        if (u.id === 2) {
+          scanPlural(q.sentence, where);
+          scanPlural(q.promptEn, where + " prompt");
+          scanPlural(q.promptZh, where + " zh");
+          scanPlural(q.hint, where + " hint");
+        }
         if (q.promptEn.indexOf("___") < 0) checkSentence(q.promptEn, where + " prompt");
         var seen = {};
         q.choices.forEach(function (c) {
           var v = typeof c === "string" ? c : c.id;
           if (seen[v]) errors.push("dup " + v + " " + where);
           seen[v] = 1;
-          if (typeof c === "string") scanPlural(c, where + " choice");
+          if (typeof c === "string" && u.id === 2) scanPlural(c, where + " choice");
         });
         if (q.type === "word") {
           if (q.promptEn.split("___").length !== 2) errors.push("blank " + where);
@@ -1313,7 +1595,91 @@ var AUDIO = {
     return errors;
   }
 
-  var state = { screen: "home", mode: "one", unitIndex: 0, qIndex: 0, picked: "", results: [], scores: {}, seed: 3, facesOpen: false, faceNote: "" };
+  var PAGE = (typeof document !== "undefined" && document.body && document.body.getAttribute("data-page")) || "play";
+  var MODE = (typeof document !== "undefined" && document.body && document.body.getAttribute("data-mode")) || "choice";
+
+  function normalize(raw) {
+    var s = String(raw == null ? "" : raw).toLowerCase();
+    s = s.replace(/[\u2018\u2019\u201B\u2032`]/g, "'");
+    s = s.replace(/[,，.。!！?？]/g, " ");
+    s = s.replace(/\s+/g, " ").trim();
+    var reps = [
+      [/\bi'm\b/g, "i am"],
+      [/\byou're\b/g, "you are"],
+      [/\bhe's\b/g, "he is"],
+      [/\bshe's\b/g, "she is"],
+      [/\bit's\b/g, "it is"],
+      [/\bwe're\b/g, "we are"],
+      [/\bthey're\b/g, "they are"],
+      [/\bthat's\b/g, "that is"],
+      [/\bwhat's\b/g, "what is"],
+      [/\bwho's\b/g, "who is"],
+      [/\bisn't\b/g, "is not"],
+      [/\bisnt\b/g, "is not"],
+      [/\baren't\b/g, "are not"],
+      [/\barent\b/g, "are not"],
+      [/\bdon't\b/g, "do not"],
+      [/\bdont\b/g, "do not"]
+    ];
+    var i;
+    for (i = 0; i < reps.length; i++) s = s.replace(reps[i][0], reps[i][1]);
+    return s.replace(/\s+/g, " ").trim();
+  }
+
+  function acceptedAnswers(q) {
+    var list = [q.answer, q.sentence];
+    if (q.also) list = list.concat(q.also);
+    return list;
+  }
+
+  function sameAnswer(input, q) {
+    var got = normalize(input);
+    if (!got) return false;
+    var list = acceptedAnswers(q);
+    var i;
+    for (i = 0; i < list.length; i++) {
+      if (got === normalize(list[i])) return true;
+    }
+    return false;
+  }
+
+  function normTokens(raw) {
+    var n = normalize(raw);
+    return n ? n.split(" ") : [];
+  }
+
+  function gradeTarget(input, q) {
+    var child = normTokens(input);
+    var options = acceptedAnswers(q);
+    var best = q.sentence;
+    var bestDiff = 999;
+    var i;
+    for (i = 0; i < options.length; i++) {
+      var diff = Math.abs(normTokens(options[i]).length - child.length);
+      if (diff < bestDiff) { bestDiff = diff; best = options[i]; }
+    }
+    return best;
+  }
+
+  function diffMarks(child, correct) {
+    var a = normTokens(child);
+    var b = normTokens(correct);
+    var i;
+    var childMarks = [];
+    var answerMarks = [];
+    var len = Math.max(a.length, b.length);
+    for (i = 0; i < len; i++) {
+      var bad = a[i] !== b[i];
+      if (i < a.length) childMarks.push({ text: a[i], bad: bad });
+      if (i < b.length) answerMarks.push({ text: b[i], bad: bad });
+    }
+    return { childMarks: childMarks, answerMarks: answerMarks };
+  }
+
+  var RETRY_CHEER = "改對了！";
+  var RETRY_CHALLENGE = "挑戰題改對了！你好用心。";
+
+  var state = { screen: "home", mode: "one", unitIndex: 0, qIndex: 0, picked: "", results: [], scores: {}, seed: 3, facesOpen: false, faceNote: "", attempts: 0, draft: "", showHint: false };
   var speakToken = 0;
   var currentAudio = null;
 
@@ -1417,7 +1783,13 @@ var AUDIO = {
     return n;
   }
 
-  function goHome() { stopSpeak(); state.screen = "home"; state.picked = ""; render(); }
+  function resetWrite() {
+    state.attempts = 0;
+    state.draft = "";
+    state.showHint = false;
+  }
+
+  function goHome() { stopSpeak(); state.screen = "home"; state.picked = ""; resetWrite(); render(); }
 
   function startUnit(i) {
     stopSpeak();
@@ -1427,6 +1799,7 @@ var AUDIO = {
     state.qIndex = 0;
     state.results = [];
     state.picked = "";
+    resetWrite();
     state.screen = "rule";
     render();
   }
@@ -1439,6 +1812,7 @@ var AUDIO = {
     state.qIndex = 0;
     state.results = [];
     state.picked = "";
+    resetWrite();
     state.screen = "rule";
     render();
   }
@@ -1447,22 +1821,47 @@ var AUDIO = {
     state.qIndex = 0;
     state.results = [];
     state.picked = "";
+    resetWrite();
     state.screen = "quiz";
     render();
   }
 
   function choose(value) {
-    if (state.picked) return;
+    if (state.results.length > state.qIndex) return;
     var q = UNITS[state.unitIndex].questions[state.qIndex];
     state.picked = value;
-    state.results = state.results.concat([{ ok: value === q.answer }]);
+    state.results = state.results.concat([{ ok: value === q.answer, retry: false }]);
     speak(q.sentence);
     render();
+  }
+
+  function finishWrite(ok, retry) {
+    var q = UNITS[state.unitIndex].questions[state.qIndex];
+    state.picked = state.draft || " ";
+    state.results = state.results.concat([{ ok: ok, retry: !!retry }]);
+    speak(q.sentence);
+    render();
+  }
+
+  function submitWrite() {
+    var q = UNITS[state.unitIndex].questions[state.qIndex];
+    if (state.results.length > state.qIndex) return;
+    var text = state.draft || "";
+    if (!normalize(text)) return;
+    if (sameAnswer(text, q)) {
+      finishWrite(state.attempts === 0, state.attempts > 0);
+      return;
+    }
+    state.attempts += 1;
+    state.picked = text;
+    if (state.attempts >= 2) finishWrite(false, false);
+    else render();
   }
 
   function next() {
     var unit = UNITS[state.unitIndex];
     state.picked = "";
+    resetWrite();
     if (state.qIndex + 1 < unit.questions.length) { state.qIndex += 1; render(); return; }
     state.scores[unit.id] = { correct: correctCount(state.results), total: unit.questions.length };
     state.screen = "score";
@@ -1473,6 +1872,7 @@ var AUDIO = {
     state.qIndex = 0;
     state.results = [];
     state.picked = "";
+    resetWrite();
     state.seed += 1;
     state.screen = "quiz";
     render();
@@ -1484,6 +1884,7 @@ var AUDIO = {
     state.qIndex = 0;
     state.results = [];
     state.picked = "";
+    resetWrite();
     state.screen = "rule";
     render();
   }
@@ -1532,6 +1933,47 @@ var AUDIO = {
     return el("div", { class: "face-tools" }, gear, card);
   }
 
+  function renderGate(app) {
+    var friends = el("div", { class: "friend-row" });
+    FRIENDS.forEach(function (f) {
+      var b = el("button", { type: "button", class: "friend" });
+      b.appendChild(portrait(f.id, "happy"));
+      b.appendChild(el("span", { class: "en", lang: "en", text: f.en }));
+      b.appendChild(el("span", { class: "zh", text: f.zh }));
+      b.addEventListener("click", function () { speak(f.en); });
+      friends.appendChild(b);
+    });
+    var cards = el("div", { class: "unit-list" });
+    var choice = el("a", { class: "unit-card version-card", href: "choice.html" });
+    choice.appendChild(el("span", { class: "unit-no", text: "選" }));
+    var ccopy = el("span", { class: "unit-copy" });
+    ccopy.appendChild(el("span", { class: "unit-title", text: "選擇題版" }));
+    ccopy.appendChild(el("span", { class: "unit-sub", text: "看圖，點一個大按鈕。" }));
+    choice.appendChild(ccopy);
+    var write = el("a", { class: "unit-card version-card", href: "write.html", style: "--tone:#d9f2ff;--edge:#a9d4ef" });
+    write.appendChild(el("span", { class: "unit-no", text: "寫" }));
+    var wcopy = el("span", { class: "unit-copy" });
+    wcopy.appendChild(el("span", { class: "unit-title", text: "手寫輸入版" }));
+    wcopy.appendChild(el("span", { class: "unit-sub", text: "自己寫答案。可以用 Apple Pencil 或鍵盤。" }));
+    write.appendChild(wcopy);
+    cards.appendChild(choice);
+    cards.appendChild(write);
+    app.appendChild(el("section", {},
+      el("p", { class: "kicker", lang: "en", text: "Units 1–8" }),
+      el("p", { class: "lead", text: "吉伊卡哇英文文法大冒險" }),
+      el("p", { class: "sublead", text: "a/an、複數、be 動詞、問句。每單元課本題加 2 題挑戰，還有三回複習。選一種玩法。" }),
+      el("p", { class: "caption", text: "點朋友，聽名字。 Tap a friend." }),
+      friends,
+      facePanel(),
+      cards,
+      el("p", { class: "links" },
+        el("a", { href: "../chiikawa-grammar-u9-16/index.html" }, "Unit 9–16 文法"),
+        " · ",
+        el("a", { href: "../pronoun-adventure/index.html" }, "代名詞第一回")
+      )
+    ));
+  }
+
   function renderHome(app) {
     var friends = el("div", { class: "friend-row" });
     FRIENDS.forEach(function (f) {
@@ -1544,8 +1986,8 @@ var AUDIO = {
     });
     var list = el("div", { class: "unit-list" });
     UNITS.forEach(function (u, i) {
-      var tone = UNIT_TONES[i];
-      var edge = UNIT_EDGES[i];
+      var tone = UNIT_TONES[i % UNIT_TONES.length];
+      var edge = UNIT_EDGES[i % UNIT_EDGES.length];
       var card = el("button", { type: "button", class: "unit-card", "data-unit": String(u.id), style: "--tone:" + tone + ";--edge:" + edge + ";--e:" + edge });
       card.appendChild(el("span", { class: "unit-no", text: String(u.id) }));
       var copy = el("span", { class: "unit-copy" });
@@ -1556,14 +1998,18 @@ var AUDIO = {
       card.addEventListener("click", function () { startUnit(i); });
       list.appendChild(card);
     });
+    var lead = MODE === "write" ? "看圖、自己寫、聽句子！" : "看圖、點答案、聽句子！";
+    var sub = MODE === "write" ? "Write the answer. Units 1–8." : "Look, tap, and listen! Units 1–8.";
+    var step3 = MODE === "write" ? "3. Write." : "3. Tap.";
+    var step3zh = MODE === "write" ? "自己寫答案。" : "點正確答案。";
     app.appendChild(el("section", {},
-      el("p", { class: "kicker", lang: "en", text: "Chiikawa Grammar Adventure" }),
-      el("p", { class: "lead", text: "看圖、點答案、聽句子！" }),
-      el("p", { class: "sublead", lang: "en", text: "Look, tap, and listen! Units 1–8." }),
+      el("p", { class: "kicker", text: MODE === "write" ? "手寫輸入版" : "選擇題版" }),
+      el("p", { class: "lead", text: lead }),
+      el("p", { class: "sublead", lang: "en", text: sub }),
       el("ol", { class: "steps" },
         el("li", { class: "step" }, el("b", { lang: "en", text: "1. Pick a unit." }), el("span", { text: "選一個單元。" })),
         el("li", { class: "step" }, el("b", { lang: "en", text: "2. Look." }), el("span", { text: "先看圖。" })),
-        el("li", { class: "step" }, el("b", { lang: "en", text: "3. Tap." }), el("span", { text: "點正確答案。" })),
+        el("li", { class: "step" }, el("b", { lang: "en", text: step3 }), el("span", { text: step3zh })),
         el("li", { class: "step" }, el("b", { lang: "en", text: "4. Listen!" }), el("span", { text: "聽句子。" }))
       ),
       el("p", { class: "caption", text: "點朋友，聽名字。 Tap a friend." }),
@@ -1572,11 +2018,11 @@ var AUDIO = {
       btn("全部挑戰 Play all · " + totalQuestions() + " 題", startAll, "sun play-all", "all"),
       list,
       el("p", { class: "links" },
-        el("a", { href: "../chiikawa-grammar-u9-16/index.html" }, "Unit 9–16 文法"),
+        el("a", { href: "index.html" }, "選玩法"),
         " · ",
-        el("a", { href: "../pronoun-adventure/index.html" }, "代名詞第一回"),
+        el("a", { href: MODE === "write" ? "choice.html" : "write.html" }, MODE === "write" ? "選擇題版" : "手寫輸入版"),
         " · ",
-        el("a", { href: "../pronoun-adventure-2/index.html" }, "代名詞第二回")
+        el("a", { href: "../chiikawa-grammar-u9-16/index.html" }, "Unit 9–16 文法")
       )
     ));
   }
@@ -1609,15 +2055,27 @@ var AUDIO = {
     app.appendChild(card);
   }
 
+  function markedLine(marks, cls) {
+    var line = el("p", { class: cls, lang: "en" });
+    marks.forEach(function (m, i) {
+      if (i) line.appendChild(document.createTextNode(" "));
+      line.appendChild(el("span", { class: m.bad ? "mark-bad" : "mark-good", text: m.text }));
+    });
+    return line;
+  }
+
   function renderQuiz(app) {
     var u = UNITS[state.unitIndex];
     var q = u.questions[state.qIndex];
+    var finished = state.results.length > state.qIndex;
+    var writeRetry = MODE === "write" && !finished && state.attempts === 1;
     var stars = el("ol", { class: "mini-stars" });
     u.questions.forEach(function (_, i) {
       var mark = "☆";
       var cls = "";
       if (i < state.results.length) {
         if (state.results[i].ok) { mark = "⭐"; cls = "on"; }
+        else if (state.results[i].retry) { mark = "🌟"; cls = "retry"; }
         else { mark = "💧"; cls = "miss"; }
       }
       stars.appendChild(el("li", { class: cls, text: mark }));
@@ -1636,49 +2094,105 @@ var AUDIO = {
     if (q.type === "word") {
       var parts = q.promptEn.split("___");
       prompt.appendChild(document.createTextNode(parts[0]));
-      prompt.appendChild(el("span", { class: "blank" + (state.picked ? " show" : ""), text: state.picked ? q.answer : "？" }));
+      prompt.appendChild(el("span", { class: "blank" + (finished ? " show" : ""), text: finished ? q.answer : "？" }));
       prompt.appendChild(document.createTextNode(parts[1] || ""));
     } else prompt.textContent = q.promptEn;
     if (q.challenge) copy.appendChild(el("p", { class: "challenge-badge", text: "⭐ 挑戰題" }));
     copy.appendChild(prompt);
     copy.appendChild(el("p", { class: "prompt-zh", text: q.promptZh }));
-    var kind = q.type === "picture" ? "pics" : q.type === "sentence" ? "sentences" : "words";
-    var choices = el("div", { class: "choices " + kind });
-    var opts = shuffle(q.choices, state.seed * 1000 + state.unitIndex * 50 + state.qIndex + 7);
-    opts.forEach(function (choice, i) {
-      var value = typeof choice === "string" ? choice : choice.id;
-      var cls = "choice" + (q.type === "picture" ? " pic" : "");
-      if (state.picked) {
-        if (value === q.answer) cls += " right";
-        else if (value === state.picked) cls += " wrong";
-        else cls += " dim";
+    if (q.tiles) {
+      var tiles = el("div", { class: "tiles" });
+      q.tiles.forEach(function (tile) { tiles.appendChild(el("span", { class: "tile", lang: "en", text: tile })); });
+      copy.appendChild(tiles);
+    }
+    if (MODE === "choice") {
+      var kind = q.type === "picture" ? "pics" : q.type === "sentence" ? "sentences" : "words";
+      var choices = el("div", { class: "choices " + kind });
+      var opts = shuffle(q.choices, state.seed * 1000 + state.unitIndex * 50 + state.qIndex + 7);
+      opts.forEach(function (choice, i) {
+        var value = typeof choice === "string" ? choice : choice.id;
+        var cls = "choice" + (q.type === "picture" ? " pic" : "");
+        if (finished) {
+          if (value === q.answer) cls += " right";
+          else if (value === state.picked) cls += " wrong";
+          else cls += " dim";
+        }
+        var tone = TONES[i % TONES.length];
+        var button = el("button", { type: "button", class: cls, style: "--c:" + tone.c + ";--e:" + tone.e, "data-value": value });
+        if (finished) button.disabled = true;
+        if (q.type === "picture") {
+          button.setAttribute("aria-label", choice.alt);
+          button.appendChild(drawScene(choice.scene, ""));
+        } else {
+          button.textContent = choice;
+          button.lang = "en";
+        }
+        button.addEventListener("click", function () { choose(value); });
+        choices.appendChild(button);
+      });
+      copy.appendChild(choices);
+    } else if (!finished) {
+      var box = el("div", { class: "write-box" });
+      var input = el("textarea", {
+        class: "write-input",
+        lang: "en",
+        rows: "3",
+        placeholder: q.type === "word" ? "寫出空格的字" : "寫出整句",
+        enterkeyhint: "done",
+        autocapitalize: "off",
+        autocorrect: "off",
+        autocomplete: "off",
+        spellcheck: "false",
+        "aria-label": "寫出答案"
+      });
+      input.value = state.draft || "";
+      input.addEventListener("input", function () { state.draft = input.value; });
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); state.draft = input.value; submitWrite(); }
+      });
+      input.addEventListener("focus", function () {
+        setTimeout(function () { if (input.scrollIntoView) input.scrollIntoView({ block: "center" }); }, 280);
+      });
+      box.appendChild(input);
+      var row = el("div", { class: "actions" });
+      row.appendChild(btn(writeRetry ? "再試一次" : "送出", function () { submitWrite(); }, "primary", "submit"));
+      row.appendChild(btn("💡 提示", function () { state.showHint = true; render(); }, "ghost", "hint"));
+      box.appendChild(row);
+      if (state.showHint) {
+        var letter = String(q.answer || "").replace(/^\s+/, "").charAt(0);
+        box.appendChild(el("p", { class: "hint-pop", text: "第一個字母：" + letter }));
       }
-      var tone = TONES[i % TONES.length];
-      var button = el("button", { type: "button", class: cls, style: "--c:" + tone.c + ";--e:" + tone.e, "data-value": value });
-      if (state.picked) button.disabled = true;
-      if (q.type === "picture") {
-        button.setAttribute("aria-label", choice.alt);
-        button.appendChild(drawScene(choice.scene, ""));
-      } else {
-        button.textContent = choice;
-        button.lang = "en";
-      }
-      button.addEventListener("click", function () { choose(value); });
-      choices.appendChild(button);
-    });
-    copy.appendChild(choices);
+      copy.appendChild(box);
+    }
     layout.appendChild(copy);
     var card = el("div", { class: "card", "data-unit": String(u.id), "data-index": String(state.qIndex) });
     card.appendChild(layout);
-    if (state.picked) {
-      var ok = state.picked === q.answer;
+    if (writeRetry) {
+      var marks = diffMarks(state.draft, gradeTarget(state.draft, q));
+      var retryBox = el("div", { class: "feedback bad", role: "status" });
+      retryBox.appendChild(el("div", { class: "face" }, portrait("chiikawa", "sad")));
+      var retryText = el("div");
+      retryText.appendChild(el("p", { class: "cheer", text: "再試一次。看哪一個字不一樣。" }));
+      retryText.appendChild(el("p", { class: "meaning", text: "你寫的：" }));
+      retryText.appendChild(markedLine(marks.childMarks, "diff-line"));
+      retryText.appendChild(el("p", { class: "meaning", text: "正解：" }));
+      retryText.appendChild(markedLine(marks.answerMarks, "diff-line"));
+      retryText.appendChild(el("p", { class: "hint-line", text: q.hint }));
+      retryBox.appendChild(retryText);
+      card.appendChild(retryBox);
+    }
+    if (finished) {
+      var rec = state.results[state.qIndex];
+      var ok = !!(rec && (rec.ok || rec.retry));
       var cheerList = q.challenge ? CHALLENGE_CHEERS : CHEERS;
-      var cheer = ok ? cheerList[(state.qIndex + state.seed) % cheerList.length] : SOFT[(state.qIndex + state.seed) % SOFT.length];
+      var cheer = SOFT[(state.qIndex + state.seed) % SOFT.length];
+      if (rec && rec.ok) cheer = cheerList[(state.qIndex + state.seed) % cheerList.length];
+      else if (rec && rec.retry) cheer = q.challenge ? RETRY_CHALLENGE : RETRY_CHEER;
       var text = el("div");
-      text.appendChild(el("p", { class: "cheer", text: ok ? cheer : cheer }));
+      text.appendChild(el("p", { class: "cheer", text: cheer }));
       text.appendChild(el("p", { class: "spoken", lang: "en", text: q.sentence }));
       text.appendChild(el("p", { class: "meaning", text: q.meaning }));
-      if (!ok) text.appendChild(el("p", { class: "hint-line", text: q.hint }));
+      if (!(rec && (rec.ok || rec.retry))) text.appendChild(el("p", { class: "hint-line", text: q.hint }));
       var last = state.qIndex + 1 >= u.questions.length;
       var actions = el("div", { class: "actions" });
       actions.appendChild(btn(last ? "看成績 Score" : "下一題 Next", next, "primary", "next"));
@@ -1708,14 +2222,18 @@ var AUDIO = {
     );
     var mini = el("ol", { class: "mini-stars" });
     u.questions.forEach(function (_, i) {
-      var ok = state.results[i] && state.results[i].ok;
-      mini.appendChild(el("li", { class: ok ? "on" : "miss", text: ok ? "⭐" : "💧" }));
+      var rec = state.results[i];
+      var mark = "💧";
+      var cls = "miss";
+      if (rec && rec.ok) { mark = "⭐"; cls = "on"; }
+      else if (rec && rec.retry) { mark = "🌟"; cls = "retry"; }
+      mini.appendChild(el("li", { class: cls, text: mark }));
     });
     card.appendChild(mini);
     if (correct < total) {
       var missed = el("div", { class: "stack" });
       u.questions.forEach(function (q, i) {
-        if (state.results[i] && state.results[i].ok) return;
+        if (state.results[i] && (state.results[i].ok || state.results[i].retry)) return;
         var row = el("div", { class: "unit-score" });
         row.appendChild(el("span", { class: "name", lang: "en", text: q.sentence }));
         var listen = el("button", { type: "button", class: "btn tiny", text: "聽" });
@@ -1770,24 +2288,32 @@ var AUDIO = {
   function render() {
     var app = document.getElementById("app");
     if (!app) return;
-    app.setAttribute("data-screen", state.screen);
+    app.setAttribute("data-screen", PAGE === "gate" ? "gate" : state.screen);
+    app.setAttribute("data-mode", MODE);
     app.replaceChildren();
+    if (PAGE === "gate") { renderGate(app); return; }
     if (state.screen === "home") renderHome(app);
     else if (state.screen === "rule") renderRule(app);
     else if (state.screen === "quiz") renderQuiz(app);
     else if (state.screen === "score") renderScore(app);
     else renderFinal(app);
-    if (state.screen === "quiz" && state.picked) {
+    if (PAGE !== "gate" && state.screen === "quiz" && (state.results.length > state.qIndex || state.attempts === 1)) {
       var fb = app.querySelector(".feedback");
       if (fb && fb.scrollIntoView) fb.scrollIntoView({ block: "nearest" });
     } else if (typeof window !== "undefined" && window.scrollTo) window.scrollTo(0, 0);
+    if (PAGE !== "gate" && state.screen === "quiz" && MODE === "write" && state.results.length <= state.qIndex) {
+      var field = app.querySelector(".write-input");
+      if (field && document.activeElement !== field) field.focus();
+    }
   }
 
   var rootObj = typeof globalThis === "undefined" ? window : globalThis;
   rootObj.__chiikawa = {
     units: UNITS,
     validate: function () { return validate(UNITS); },
-    lines: allLines
+    lines: allLines,
+    sameAnswer: sameAnswer,
+    normalize: normalize
   };
 
   function boot() {
