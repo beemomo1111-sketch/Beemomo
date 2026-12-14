@@ -2,45 +2,48 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Beemomo｜英文練習</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffe9a8">
+  <title>練習總覽｜Beemomo</title>
+  <meta name="description" content="文法 Unit 1–16、單字 Unit 1–16、代名詞。點一張卡片就開始練習。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%AD%90%3C/text%3E%3C/svg%3E">
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      background: linear-gradient(165deg, #fff4e4, #e5f6ff);
-      color: #2c2444;
-      padding: 28px 16px 48px;
-    }
-    main { max-width: 720px; margin: 0 auto; }
-    h1 { margin: 0 0 8px; font-size: 32px; }
-    p { margin: 0 0 18px; font-size: 18px; font-weight: 700; }
-    a.card {
-      display: block;
-      margin: 12px 0;
-      padding: 16px 18px;
-      border-radius: 20px;
-      background: #fff;
-      color: inherit;
-      text-decoration: none;
-      border: 3px solid #f0d4ea;
-      box-shadow: 0 5px 0 #e7c3dc;
-    }
-    a.card b { display: block; font-size: 22px; }
-    a.card span { display: block; margin-top: 4px; color: #6d5a78; font-weight: 700; }
-  </style>
+  <link rel="stylesheet" href="nav/nav.css">
 </head>
-<body>
-  <main>
-    <h1>Beemomo</h1>
-    <p>給小朋友的英文練習。選一個遊戲。</p>
-    <a class="card" href="vocab-u1-16/index.html"><b>英文單字 Unit 1–16</b><span>看圖聽發音、選擇題、手寫拼字。附錯題本。</span></a>
-    <a class="card" href="chiikawa-grammar-u9-16/index.html"><b>吉伊卡哇文法 Unit 9–16</b><span>選擇題或手寫。Be、a/an/the、have、所有格、can。</span></a>
-    <a class="card" href="chiikawa-grammar/index.html"><b>吉伊卡哇文法 Unit 1–8</b><span>a/an、複數、be 動詞、問句。</span></a>
-    <a class="card" href="pronoun-adventure/index.html"><b>英文代名詞大冒險</b><span>I / my / mine</span></a>
-    <a class="card" href="pronoun-adventure-2/index.html"><b>英文代名詞大冒險 第二回</b><span>同一套人稱，新的句子。</span></a>
-  </main>
+<body class="bm-hub-page">
+  <noscript>
+    <div class="bm-hub">
+      <header class="bm-hub-head">
+        <p class="bm-kicker">Beemomo</p>
+        <h1>練習總覽</h1>
+        <p class="bm-lead">請開啟 JavaScript，才能使用選單。下面的連結還是可以開。</p>
+      </header>
+      <section class="bm-section bm-tint-grammar">
+        <h2>文法</h2>
+        <div class="bm-cards">
+          <a class="bm-card" href="chiikawa-grammar/choice.html"><span class="bm-label">Unit 1–8 選擇題</span><span class="bm-sub">含複習</span></a>
+          <a class="bm-card" href="chiikawa-grammar/write.html"><span class="bm-label">Unit 1–8 手寫</span><span class="bm-sub">含複習</span></a>
+          <a class="bm-card" href="chiikawa-grammar-u9-16/choice.html"><span class="bm-label">Unit 9–16 選擇題</span><span class="bm-sub">含期末總複習</span></a>
+          <a class="bm-card" href="chiikawa-grammar-u9-16/write.html"><span class="bm-label">Unit 9–16 手寫</span><span class="bm-sub">含期末總複習</span></a>
+        </div>
+      </section>
+      <section class="bm-section bm-tint-vocab">
+        <h2>單字</h2>
+        <div class="bm-cards">
+          <a class="bm-card" href="vocab-u1-16/list.html"><span class="bm-label">單字表</span></a>
+          <a class="bm-card" href="vocab-u1-16/choice.html"><span class="bm-label">選擇題</span></a>
+          <a class="bm-card" href="vocab-u1-16/write.html"><span class="bm-label">手寫拼字</span></a>
+        </div>
+      </section>
+      <section class="bm-section bm-tint-pronoun">
+        <h2>代名詞</h2>
+        <div class="bm-cards">
+          <a class="bm-card" href="pronoun-adventure/index.html"><span class="bm-label">第一回</span><span class="bm-sub">看圖選擇、填表格</span></a>
+          <a class="bm-card" href="pronoun-adventure-2/index.html"><span class="bm-label">第二回</span><span class="bm-sub">看圖選擇、填表格</span></a>
+        </div>
+      </section>
+    </div>
+  </noscript>
+  <main id="bm-hub" class="bm-hub"></main>
+  <script src="nav/nav.js"></script>
 </body>
 </html>
