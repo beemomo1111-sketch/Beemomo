@@ -167,7 +167,51 @@
   }
 
   var speakToken = 0;
-  var currentAudio = null;
+  var sharedAudio = null;
+  var audioPrimed = false;
+  var playGen = 0;
+  var loadedFile = "";
+  var SILENCE = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=";
+
+  function getAudio() {
+    if (!sharedAudio && typeof Audio === "function") {
+      sharedAudio = new Audio();
+      sharedAudio.preload = "auto";
+      sharedAudio.setAttribute("playsinline", "");
+      sharedAudio.setAttribute("webkit-playsinline", "");
+    }
+    return sharedAudio;
+  }
+
+  function primeAudio() {
+    if (audioPrimed) return;
+    var audio = getAudio();
+    if (!audio) return;
+    audioPrimed = true;
+    var gen = playGen;
+    try {
+      loadedFile = "";
+      audio.src = SILENCE;
+      var played = audio.play();
+      if (played && typeof played.then === "function") {
+        played.then(function () {
+          if (playGen !== gen) return;
+          try { audio.pause(); } catch (e1) {}
+        }).catch(function () {
+          if (playGen !== gen) return;
+          audioPrimed = false;
+        });
+      }
+    } catch (err) { audioPrimed = false; }
+    try {
+      if (window.speechSynthesis && typeof window.SpeechSynthesisUtterance === "function") {
+        var u = new window.SpeechSynthesisUtterance(" ");
+        u.volume = 0;
+        u.lang = "en-US";
+        window.speechSynthesis.speak(u);
+      }
+    } catch (e2) {}
+  }
 
   function fallbackSpeak(text) {
     try {
@@ -189,7 +233,8 @@
 
   function stopSpeak() {
     speakToken += 1;
-    if (currentAudio) { try { currentAudio.pause(); } catch (e1) {} currentAudio = null; }
+    playGen += 1;
+    if (sharedAudio) { try { sharedAudio.pause(); } catch (e1) {} }
     try { if (window.speechSynthesis && window.speechSynthesis.cancel) window.speechSynthesis.cancel(); } catch (e2) {}
   }
 
@@ -199,19 +244,25 @@
       var text = word.en || word;
       var file = word.file;
       var token = ++speakToken;
-      if (currentAudio) { try { currentAudio.pause(); } catch (e1) {} currentAudio = null; }
+      playGen += 1;
       try { if (window.speechSynthesis && window.speechSynthesis.cancel) window.speechSynthesis.cancel(); } catch (e2) {}
-      if (!file || typeof Audio !== "function") { fallbackSpeak(text); return; }
-      var audio = new Audio("audio/" + file + ".mp3");
-      currentAudio = audio;
+      var audio = getAudio();
+      if (!file || !audio) { fallbackSpeak(text); return; }
+      try { audio.pause(); } catch (e3) {}
+      if (loadedFile !== file) {
+        loadedFile = file;
+        audio.src = "audio/" + file + ".mp3";
+      }
+      try { audio.currentTime = 0; } catch (e4) {}
       var used = false;
-      function fail() {
+      function fail(err) {
         if (used || token !== speakToken) return;
+        var name = err && (err.name || "");
+        if (name === "AbortError") return;
         used = true;
-        if (currentAudio === audio) currentAudio = null;
         fallbackSpeak(text);
       }
-      audio.addEventListener("error", fail);
+      audio.onerror = function () { fail(); };
       var played = audio.play();
       if (played && typeof played.catch === "function") played.catch(fail);
     } catch (err) { fallbackSpeak(word && word.en ? word.en : ""); }
@@ -310,11 +361,11 @@
   }
 
   function maybeAutoplay() {
+    if (PAGE !== "play" || state.screen !== "quiz" || state.phase !== "ask") return;
     var word = current();
-    if (!word || MODE !== "choice") return;
-    if (state.qType === "word-pic") return;
+    if (!word) return;
     var key = state.builtFor;
-    if (state.didPlay === key) return;
+    if (!key || state.didPlay === key) return;
     state.didPlay = key;
     speak(word);
   }
@@ -339,12 +390,12 @@
   }
 
   function begin() {
+    primeAudio();
     state.qIndex = 0;
     state.results = [];
     state.builtFor = "";
     state.screen = "quiz";
     render({ top: true });
-    maybeAutoplay();
   }
 
   function goMenu() {
@@ -419,7 +470,6 @@
     state.builtFor = "";
     state.screen = "quiz";
     render({ top: true });
-    maybeAutoplay();
   }
 
   function startPractice(items) {
@@ -429,6 +479,7 @@
       if (w) words.push(w);
     });
     if (!words.length) return;
+    primeAudio();
     state.practice = true;
     state.words = shuffle(words, state.seed + 17);
     state.qIndex = 0;
@@ -437,10 +488,10 @@
     state.screen = "quiz";
     state.seed += 1;
     render({ top: true });
-    maybeAutoplay();
   }
 
   function replay() {
+    primeAudio();
     state.seed += 11;
     var unit = state.unit;
     state.practice = false;
@@ -451,7 +502,6 @@
     state.builtFor = "";
     state.screen = "quiz";
     render({ top: true });
-    maybeAutoplay();
   }
 
   function finish(rec) {
@@ -1026,7 +1076,12 @@
       try { state._focus.focus(); } catch (err) {}
     }
     window.scrollTo(0, y);
+    if (PAGE === "play" && state.screen === "quiz" && state.phase === "ask") maybeAutoplay();
   }
+
+  document.addEventListener("pointerdown", primeAudio, true);
+  document.addEventListener("touchstart", primeAudio, true);
+  document.addEventListener("click", primeAudio, true);
 
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Enter" || PAGE !== "play" || MODE !== "write") return;
