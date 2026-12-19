@@ -2,6 +2,15 @@
 
 給小朋友的英文練習小站。
 
+## 綜合練習 Unit 1–16
+
+文法、單字、中翻英混在一起。分成 U1–4、U5–8、U9–12、U13–16，還有全範圍大挑戰。每一回最後 2 題是挑戰題。選擇版點大按鈕，手寫版可以寫縮寫或完整式。單字題出現時會自動播放發音。答錯會進錯題整理，也可以存在這台裝置的錯題本。
+
+- 遊戲資料夾：[mixed-review/](mixed-review/)
+- 線上首頁：https://beemomo1111-sketch.github.io/Beemomo/mixed-review/
+- 選擇版：https://beemomo1111-sketch.github.io/Beemomo/mixed-review/choice.html
+- 手寫輸入版：https://beemomo1111-sketch.github.io/Beemomo/mixed-review/write.html
+
 ## 英文單字 Unit 1–16
 
 看圖、聽發音、翻面自測，也可以列印單字表。選擇題有看圖選字、看字選圖、聽音選字。手寫版忽略大小寫和句尾標點，多個字中間的空白會收成一個空格，T-shirt 也可以寫 tshirt 或 t shirt。答錯會進錯題整理，可以只再練錯的字。錯題存在這台裝置。

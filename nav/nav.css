@@ -139,6 +139,7 @@ body.bm-has-nav header.hero h1 {
   top: 0;
   z-index: 1;
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin: 0 0 8px;
   padding: 6px 0 8px;
@@ -146,7 +147,7 @@ body.bm-has-nav header.hero h1 {
 }
 
 .bm-jump {
-  flex: 1 1 0;
+  flex: 1 1 40%;
   min-height: 48px;
   margin: 0;
   padding: 8px 6px;
@@ -244,6 +245,8 @@ body.bm-has-nav header.hero h1 {
 .bm-tint-vocab .bm-subhead { color: #3d7a48; }
 .bm-tint-pronoun h2,
 .bm-tint-pronoun .bm-subhead { color: #5b42c4; }
+.bm-tint-mixed h2,
+.bm-tint-mixed .bm-subhead { color: #b8860b; }
 
 .bm-blurb {
   margin: 0 0 8px;
@@ -390,11 +393,13 @@ body.bm-hub-page::before {
 .bm-tint-grammar { background: rgba(255, 240, 246, 0.92); border-color: #ffc2d8; }
 .bm-tint-vocab { background: rgba(243, 255, 244, 0.92); border-color: #b7e4bf; }
 .bm-tint-pronoun { background: rgba(244, 240, 255, 0.94); border-color: #d4c8ff; }
+.bm-tint-mixed { background: rgba(255, 248, 220, 0.94); border-color: #f0d48a; }
 
 .bm-tint-grammar .bm-card { border-color: #ffc2d8; box-shadow: 0 4px 0 #f3b7cc; }
 .bm-tint-vocab .bm-card,
 .bm-tint-vocab .bm-home { border-color: #b7e4bf; box-shadow: 0 4px 0 #9dcfab; }
 .bm-tint-pronoun .bm-card { border-color: #d4c8ff; box-shadow: 0 4px 0 #b7a6f5; }
+.bm-tint-mixed .bm-card { border-color: #f0d48a; box-shadow: 0 4px 0 #e0bc62; }
 
 .bm-cards {
   display: grid;
