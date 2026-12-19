@@ -76,6 +76,18 @@
       units: vocabUnits()
     },
     {
+      id: "mixed",
+      title: "綜合",
+      emoji: "🍯",
+      tint: "mixed",
+      blurb: "文法、單字、中翻英混在一起。可以選 U1–4、U5–8、U9–12、U13–16，或全範圍大挑戰。",
+      items: [
+        { href: "mixed-review/index.html", title: "綜合選玩法", note: "先選選擇版或手寫輸入版" },
+        { href: "mixed-review/choice.html", title: "綜合選擇版", note: "文法＋單字＋中翻英" },
+        { href: "mixed-review/write.html", title: "綜合手寫版", note: "自己寫英文，縮寫也可以" }
+      ]
+    },
+    {
       id: "pronoun",
       title: "代名詞",
       emoji: "⭐",
@@ -402,7 +414,7 @@
     var headBlock = el("header", { class: "bm-hub-head" },
       el("p", { class: "bm-kicker", text: "Beemomo" }),
       el("h1", { text: "練習總覽" }),
-      el("p", { class: "bm-lead", text: "文法、單字、代名詞都在這裡。點一張卡片就開始。" }),
+      el("p", { class: "bm-lead", text: "文法、單字、綜合、代名詞都在這裡。點一張卡片就開始。" }),
       el("p", { class: "bm-lead", text: "玩到一半，按右上角的「☰ 選單」，就可以跳去別的練習。" })
     );
     hub.appendChild(headBlock);
