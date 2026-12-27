@@ -88,6 +88,18 @@
       ]
     },
     {
+      id: "exam",
+      title: "考卷",
+      emoji: "📝",
+      tint: "exam",
+      blurb: "U1–16 與 Reading 1.2 考卷題型。單字英翻中會先蓋住中文。每單元最後 2 題是挑戰題。",
+      items: [
+        { href: "exam-review/index.html", title: "考卷選玩法", note: "先選選擇版或手寫輸入版" },
+        { href: "exam-review/choice.html", title: "考卷選擇版", note: "中文先蓋住，再選答案" },
+        { href: "exam-review/write.html", title: "考卷手寫版", note: "自己寫中文或英文" }
+      ]
+    },
+    {
       id: "pronoun",
       title: "代名詞",
       emoji: "⭐",
@@ -414,7 +426,7 @@
     var headBlock = el("header", { class: "bm-hub-head" },
       el("p", { class: "bm-kicker", text: "Beemomo" }),
       el("h1", { text: "練習總覽" }),
-      el("p", { class: "bm-lead", text: "文法、單字、綜合、代名詞都在這裡。點一張卡片就開始。" }),
+      el("p", { class: "bm-lead", text: "文法、單字、綜合、考卷、代名詞都在這裡。點一張卡片就開始。" }),
       el("p", { class: "bm-lead", text: "玩到一半，按右上角的「☰ 選單」，就可以跳去別的練習。" })
     );
     hub.appendChild(headBlock);

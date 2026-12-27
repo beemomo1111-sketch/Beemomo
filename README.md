@@ -2,6 +2,15 @@
 
 給小朋友的英文練習小站。
 
+## 考卷題型複習 U1–16
+
+依 Grammar 1 Units 1–16 與 Reading 1.2 考卷整理成 8 個單元。單字單元是英翻中：先顯示英文、自動播放發音，中文先蓋住，孩子先口說再選或翻牌。每單元最後 2 題是挑戰題。選擇版點大按鈕或排詞卡，手寫版可以寫縮寫或完整式。答錯會進錯題整理，也可以存在這台裝置的錯題本。
+
+- 遊戲資料夾：[exam-review/](exam-review/)
+- 選擇版：https://beemomo1111-sketch.github.io/Beemomo/exam-review/choice.html
+- 手寫輸入版：https://beemomo1111-sketch.github.io/Beemomo/exam-review/write.html
+- 線上首頁：https://beemomo1111-sketch.github.io/Beemomo/exam-review/
+
 ## 綜合練習 Unit 1–16
 
 文法、單字、中翻英混在一起。分成 U1–4、U5–8、U9–12、U13–16，還有全範圍大挑戰。每一回最後 2 題是挑戰題。選擇版點大按鈕，手寫版可以寫縮寫或完整式。單字題出現時會自動播放發音。答錯會進錯題整理，也可以存在這台裝置的錯題本。
